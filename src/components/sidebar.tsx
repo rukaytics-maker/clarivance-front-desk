@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronsLeft, ChevronsRight, Menu, X } from "lucide-react";
-import { NAV } from "@/lib/nav";
+import { CURRENT_MILESTONE, NAV } from "@/lib/nav";
 import { Logo } from "@/components/logo";
 import { cx } from "@/components/ui";
 
@@ -57,7 +57,7 @@ export function AppShell({
             {!isCollapsed && (
               <>
                 <span className="flex-1 truncate">{item.label}</span>
-                {item.milestone > 1 && (
+                {(item.milestone > CURRENT_MILESTONE || item.optional) && (
                   <span className="rounded-full bg-white/10 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-brand-200">
                     {item.optional ? "Optional" : "Soon"}
                   </span>

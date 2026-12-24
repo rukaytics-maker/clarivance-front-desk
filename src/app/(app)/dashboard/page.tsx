@@ -127,7 +127,7 @@ export default async function DashboardPage({
           <EmptyState
             icon={BarChart3}
             title="No records yet"
-            description="Leads start arriving once the AI front desk and CRM go live in milestone 2. Charts are drawn from those real records, so they stay empty until then."
+            description="Leads arrive when visitors book through your website chat, text or Messenger, or when you add them in Leads. Charts are drawn from those real records."
             action={can(ctx, "team.manage") ? <Link href="/team" className={buttonClass("secondary")}>Invite your team meanwhile</Link> : undefined}
           />
         </Card>

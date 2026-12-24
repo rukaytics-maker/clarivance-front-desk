@@ -42,6 +42,16 @@ update public.users set is_super_admin = true where email = 'you@clarivance.exam
 
 Vercel works the same way.
 
+## AI front desk (milestone 2)
+
+- **Website chat.** AI Front Desk → copy the one-line embed code onto any website, or share the chat link. Visitors get an answer in seconds, are asked about the address, damage and roof age, and can book an inspection (by the form or by telling the AI). Each booking creates a customer, a lead (`inspection_requested`), a *requested* appointment and inspection, and notifies the team. Nothing is confirmed until staff schedule it in Appointments.
+- **AI answers** need `OPENAI_API_KEY`. Without it the chat still works and sends an honest holding reply.
+- **Text messages (SMS)** need `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `SUPABASE_SECRET_KEY`. Each company saves its Twilio number in Integrations and points the number's webhook at `/api/channels/sms`. Signatures are verified.
+- **Facebook Messenger** needs `META_APP_SECRET`, `META_VERIFY_TOKEN`, `CHANNEL_ENCRYPTION_KEY` and `SUPABASE_SECRET_KEY`. Each company saves its Page ID and Page token (stored AES-256-GCM encrypted). Webhook: `/api/channels/messenger`.
+- **Staff** see every conversation in AI Front Desk, can reply (which hands the chat to a person and stops the AI) or leave internal notes.
+- **Billing rule.** First month free (30 days). After that a month is billable only if the front desk booked 3+ inspections. Card collection needs Stripe (not connected yet).
+- Migrations to run in the Supabase SQL editor, in order: `20261224100000_front_desk.sql`, `20261224110000_channels_and_billing.sql`.
+
 ## Tests
 
 ```bash

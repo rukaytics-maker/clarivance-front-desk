@@ -14,13 +14,16 @@ export type NavItem = {
   optional?: boolean;
 };
 
+/** The milestone that is live now. Items from later milestones show a "Soon" badge. */
+export const CURRENT_MILESTONE = 2;
+
 export const NAV: NavItem[] = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, milestone: 1 },
   { href: "/front-desk", label: "AI Front Desk", icon: Bot, permission: "conversations.read", milestone: 2 },
   { href: "/whatsapp", label: "WhatsApp Inbox", icon: MessageCircle, permission: "conversations.read", milestone: 4, optional: true },
   { href: "/customers", label: "Customers / CRM", icon: Users, permission: "customers.read", milestone: 2 },
   { href: "/leads", label: "Leads", icon: Target, permission: "leads.read", milestone: 2 },
-  { href: "/appointments", label: "Appointments", icon: CalendarDays, permission: "appointments.read", milestone: 3 },
+  { href: "/appointments", label: "Appointments", icon: CalendarDays, permission: "appointments.read", milestone: 2 },
   { href: "/inspections", label: "Inspections", icon: ClipboardCheck, permission: "inspections.read", milestone: 3 },
   { href: "/estimates", label: "Estimates & Proposals", icon: FileText, permission: "estimates.read", milestone: 3 },
   { href: "/projects", label: "Projects", icon: HardHat, permission: "projects.read", milestone: 5 },

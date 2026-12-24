@@ -19,6 +19,8 @@ export function integrationConfig() {
     resend: Boolean(process.env.RESEND_API_KEY),
     stripe: Boolean(process.env.STRIPE_SECRET_KEY),
     meta: Boolean(process.env.META_APP_ID && process.env.META_APP_SECRET),
+    messenger: Boolean(process.env.META_APP_SECRET && process.env.META_VERIFY_TOKEN && process.env.CHANNEL_ENCRYPTION_KEY),
+    twilio: Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN),
     googleCalendar: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
     n8n: Boolean(process.env.N8N_WEBHOOK_URL),
     sentry: Boolean(process.env.SENTRY_DSN),

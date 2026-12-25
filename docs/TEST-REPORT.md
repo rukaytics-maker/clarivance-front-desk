@@ -68,3 +68,12 @@ These are the first things to run once a Supabase project is connected.
 1. A Supabase project (URL and publishable key), with the migration run.
 2. A private GitHub repository and a Netlify (or Vercel) site, separate from the demo.
 3. Supabase Auth URL settings and, for production, custom SMTP.
+
+## Milestone 2: AI front desk (2026-12-24)
+
+| Area | Result |
+| --- | --- |
+| Database tests (`scripts/test-db.sh`) | 126 / 126 pass: tenant isolation, widget key and token checks, rate limits, booking validation, staff takeover, SMS/Messenger server-only functions, free month, 3+ bookings billing rule |
+| Build and lint | `next build` and `eslint` pass |
+| Local smoke test | `/widget.js` served; `/chat/*` frameable by any site, the app itself is not; webhooks reject unsigned requests (403/503) |
+| Not yet tested live | AI answers (needs `OPENAI_API_KEY`), SMS (needs Twilio), Messenger (needs a Meta app), card payments (needs Stripe) |

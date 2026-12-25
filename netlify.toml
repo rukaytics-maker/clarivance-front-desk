@@ -1,0 +1,6 @@
+# Netlify build settings.
+# The Supabase publishable key is public by design (it is sent to every
+# browser, and Row Level Security protects the data), so it can live here.
+# Secret keys must never be put in this file: set those in the Netlify UI.
+[build.environment]
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dUY9jigIgx7IXwO3UtZoqA_7_Madcut"

@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 // Security headers applied to every response. The CSP allows the app's own
 // scripts plus the configured Supabase project for API and realtime calls.
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : "";
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
+const supabaseOrigin = (() => { try { return supabaseUrl ? new URL(supabaseUrl).origin : ""; } catch { return ""; } })();
 const supabaseWs = supabaseOrigin.replace(/^http/, "ws");
 
 const cspFor = (frameAncestors: string) => [

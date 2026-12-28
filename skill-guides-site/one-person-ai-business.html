@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One-person AI business</title>
+<meta name="claude:search" content="A step-by-step guide app for choosing and running a one-person online business with AI: Pinterest, print on demand, flipping, lead lists or a faceless page. Each step has a picture, a checklist and fill-in prompts that can be copied or read aloud. Also a business picker and small profit calculators.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#7b3fe4;--link:light-dark(#5a24c0,#b99aff);--tint:light-dark(#f1ebfd,#2a1f45);--mark:#ffe08a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130f1c);--ink:light-dark(#1c1230,#f0ebfa);--soft:light-dark(#5a5168,#b8afc9);--card:light-dark(#fff,#1d172a);--line:light-dark(#ded8ea,#3a3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3,.logo{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:24px}h3{font-size:19px}
+p{margin:0;max-width:68ch}a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.main{background:var(--c);border-color:var(--c);color:#fff}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 16px;padding:10px 16px}
+.logo{font-size:18px;font-weight:700;margin-right:auto}
+#count{font-size:14px;color:var(--soft);white-space:nowrap}
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
+nav h2{font-size:15px;margin:18px 10px 6px;color:var(--soft)}nav h2:first-child{margin-top:0}
+nav a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.25;font-size:15px}
+nav a:hover{background:var(--tint)}nav a[aria-current]{background:var(--c);color:#fff;font-weight:600}
+nav i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;opacity:.45}
+nav a.done i{opacity:1;background:linear-gradient(currentColor,currentColor) center/8px 8px no-repeat}
+#menu{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:300px;overflow:hidden}
+.scene>div{padding:clamp(24px,4vw,48px);display:grid;gap:14px;align-content:center;justify-items:start}
+.scene svg{width:100%;height:100%;min-height:230px;display:block}
+.scene p{font-size:17px}.scene button{background:#fff;color:#1c1230;border-color:#fff}
+.body{padding:clamp(22px,3.5vw,44px);display:grid;gap:34px;max-width:980px}
+section{display:grid;gap:14px}
+ul,ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:74ch}
+.do label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:8px 0;cursor:pointer}
+.do input{appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--soft);border-radius:7px;background:var(--card)}
+.do input:checked{background:var(--c);border-color:var(--c);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l4 4 7-8' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E")}
+.do{gap:0}.do li{border-bottom:1px solid var(--line)}.do li:last-child{border:0}
+.do input:checked+span{color:var(--soft)}
+.notes li{padding-left:20px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:0 7px;background:var(--tint);color:var(--link);margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}td:first-child{font-weight:600}
+.prompt{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--card)}
+.prompt>header{position:static;border:0;background:var(--tint);padding:14px 18px;flex-wrap:wrap}
+.prompt>header h3{margin-right:auto}.prompt>header span{font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px;padding:16px 18px 0}
+.field{display:grid;gap:4px;align-content:start;font-size:14px;font-weight:600}
+.field input,.field select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 11px;font-size:16px;font-weight:400}
+textarea{resize:vertical;min-height:92px}.wide{grid-column:1/-1}
+.text{padding:18px;font-size:18px;line-height:1.6;white-space:pre-wrap;max-width:none;overflow-wrap:anywhere}
+.text b{font-weight:600;background:var(--tint);color:var(--link);border-radius:4px;padding:1px 4px}.text b.empty{background:none;outline:1.5px dashed var(--link);outline-offset:-1px}
+.now{background:var(--mark);color:#1c1230;border-radius:4px;box-shadow:0 0 0 4px var(--mark)}.now *{color:#1c1230!important;background:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.prompt>.row{padding:0 18px 18px}
+.tool{background:var(--tint);border-radius:16px;padding:clamp(16px,3vw,26px);gap:16px}
+.tool .fields{padding:0}.out{font-size:17px}.out strong{display:block;font:700 34px/1.1 Outfit,sans-serif;color:var(--link)}
+.pick{border:0;padding:0;margin:0}.pick legend{font-weight:600;padding:0;margin-bottom:8px}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:block;padding:10px 15px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);line-height:22px}
+.pick input:checked+span{background:var(--c);border-color:var(--c);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.line{display:grid;gap:8px}.seg{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 12px;border-radius:9px;background:var(--card);border:1.5px solid transparent}.seg.on{border-color:var(--c);background:var(--c);color:#fff}
+.end{border-top:1px solid var(--line);padding-top:24px;justify-content:space-between}
+.src{font-size:14px;color:var(--soft)}
+#player{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(680px,calc(100% - 24px));background:#1c1230;color:#fff;border-radius:16px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 8px 30px #0006}
+#player button,#player select{background:#34264f;border:1px solid #57457c;color:#fff;min-height:44px;border-radius:10px;padding:6px 12px}
+#player p{flex:1 1 150px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}
+#voice{max-width:150px}
+#toast{position:fixed;z-index:10;left:50%;top:76px;transform:translateX(-50%);background:#1c1230;color:#fff;padding:12px 18px;border-radius:10px;max-width:calc(100% - 32px);width:max-content}
+@media(max-width:860px){.shell{display:block}#menu{display:block}nav{display:none;position:fixed;inset:65px 0 0;height:auto;z-index:8;background:var(--bg);border:0;padding-bottom:100px}.open nav{display:block}.open{overflow:hidden}}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr)}.scene>div{padding:24px 16px 6px}.scene svg{height:230px}.body{padding:24px 16px}#count{display:none}.prompt .row button{flex:1 1 auto}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em 1fr;gap:10px}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(min-width:601px){#player{width:min(760px,calc(100% - 24px));flex-wrap:nowrap}}
+@media(max-width:600px){#player p{display:none}#player button{flex:1 1 20%;padding:6px 4px}#player select{flex:1 1 40%;max-width:none}}
+</style></head><body>
+<header><div class="logo">One-person AI business</div><span id="count"></span><button id="menu" aria-expanded="false">Steps</button></header>
+<div class="shell"><nav aria-label="Steps"></nav><main></main></div>
+<div id="player" role="region" aria-label="Reading aloud" hidden><p id="saying"></p><button id="prev" aria-label="Previous sentence">Back</button><button id="pause">Pause</button><button id="skip" aria-label="Next sentence">Skip</button><button id="stop">Stop</button><select id="rate" aria-label="Reading speed"><option value="0.8">Slow</option><option value="1">Normal</option><option value="1.25">Fast</option><option value="1.5">Faster</option></select><select id="voice" aria-label="Voice"></select></div>
+<div id="toast" role="status" hidden></div>
+<script>
+const PIN = ['aff', 'digital', 'pod', 'web'];
+const APP = {
+  key: 'clarivance-one-person-ai-business',
+  colours: [['#7b3fe4','#935ff0','#5a24c0','#fff'],['#ffd257','#ffe28e','#f0b429','#1c1230'],['#ff8a5c','#ffa580','#e0653a','#1c1230'],['#53c7b0','#7fdac8','#2ea18a','#1c1230']],
+  ownNote: 'Written for this app from the step above. It is not from the videos.',
+  source: `Based on four Ron'dre Silk videos: <a href="https://youtu.be/SLoIStXSovs">How I'd Start A One Person Business Using Muse</a>, <a href="https://youtu.be/i_Z1SWnfQhE">How You Can Start A Pinterest Page</a>, <a href="https://youtu.be/EXOW6GO8glw">Pinterest Just Revealed What Will Sell in 2027</a> and <a href="https://youtu.be/eI_gN_T1XYs">How To Make Money On Pinterest</a>. Lines marked Added are not from the videos. Income figures are one creator's estimates, not promises.`,
+  groups: ['Start here', 'Pinterest', 'Ways to earn on Pinterest', 'Keep it growing', 'Other businesses', 'Before you go live'],
+  steps: [
+    {id: 'pick', group: 'Start here', title: 'Pick one business', colour: 0, art: [['shop', 150, 150, 1.05], ['person', 300, 165, 1], ['coin', 385, 205, .6]],
+      intro: 'AI researches and drafts. You approve, sell and spend. Start with one business, not six.',
+      blocks: [
+        {tool: 'picker'},
+        {h: 'Compare all six', table: [['Business', 'Start-up cost', 'Time', 'Difficulty', 'Income (creator\'s estimate)'],
+          ['Pinterest page', 'Free, or about $1 a month for a store trial', '15-60 min a day', 'Easy to medium', 'Often nothing for 2-4 months; $500-$1,000 by months 8-12'],
+          ['Print on demand', 'Store trial', 'About 1 h set-up, then marketing', 'Medium to hard', 'Around $5-6 profit per shirt'],
+          ['Digital product', 'Free on Gumroad', '1-2 h to build, then marketing', 'Easy to build, hard to sell', '$7-$10 a sale on Pinterest'],
+          ['Flipping', '$50-$200 for stock', 'Most hands-on', 'Medium', 'Fastest: days to a week'],
+          ['Lead lists', 'Free', '30-60 min a day of outreach', 'Easy to medium', 'About $40 a list; expect 300-400 contacts first'],
+          ['Faceless Facebook page', 'Free', 'Daily approvals', 'Not rated', 'Only after monetization is approved']]},
+        {title: 'Ask AI to help you choose', own: 1, prompt: 'Help me choose ONE one-person online business from: a Pinterest page, print on demand, a digital product, flipping, selling lead lists, or a faceless Facebook page. I have [money to start] to start and [hours per week] hours a week. I need income by [when you need income]. I know or enjoy [what you know or enjoy]. Recommend one and say why in three sentences. Then give me a first-week plan with minutes per day. Do not promise me any income.'}
+      ]},
+    {id: 'who', group: 'Start here', title: 'Choose who does the work', colour: 1, art: [['laptop', 170, 160, 1.15], ['chat', 335, 130, .85]],
+      intro: 'You need one AI helper. Claude or Muse can both do the research and drafting.',
+      blocks: [
+        {notes: ['<strong>Claude</strong> can produce real files when its tools allow: pins, CSV, PDF, spreadsheets and drafts.', '<strong>Muse</strong> is Meta\'s agent, at muse.ai. Give it a finished prompt with every blank filled.', 'The creator finds Muse good for guides and pins, and Claude or Codex better for stores and web apps.', '+ Check prices, trials and features before relying on them.']},
+        {do: ['Choose Claude or Muse for this week.', 'Open it in another tab so you can paste prompts as you go.', 'In Muse, open Settings, then Data controls, and turn off the option to improve its AI models.', '+ Never paste passwords into a chat. Use official connections, or sign in yourself.']}
+      ]},
+    {id: 'niche', group: 'Pinterest', paths: PIN, title: 'Day 1: choose your niche', colour: 2, art: [['pin', 110, 150, 1, -7], ['lens', 235, 150, 1.05], ['pin', 355, 150, 1, 7]],
+      intro: 'Pinterest works like a search engine for images. Pins can bring views for months, and each one can carry its own link.',
+      blocks: [
+        {h: 'Your 90-day plan', table: [['When', 'Do this'], ['Day 1', 'Pick the niche'], ['Day 2', 'Set up a business profile and 3-5 boards'], ['Day 3', 'Make the first pins'], ['Day 4', 'Set up one way to earn'], ['Month 1', 'Post 3-5 pins a day, save 10-20 relevant pins from others, test ideas'], ['Months 2-3', 'Make more pins like the winners']]},
+        {title: 'Find five niches', prompt: 'I know [skill] and want to help [audience]. Suggest five Pinterest niches. For each, give three subtopics, five phrases people would search and two digital products I could sell.'},
+        {do: ['Run the prompt and read all five niches.', 'Pick one. Food, DIY and cleaning are strong niches in the videos.', 'Write down the five search phrases. You will use them on boards and pins.']},
+        {notes: ['Quotes do well on Pinterest but are harder to earn from.']}
+      ]},
+    {id: 'trends', group: 'Pinterest', paths: PIN, title: 'Turn a rising trend into a product', colour: 3, art: [['chart', 160, 150, 1.2], ['rocket', 335, 145, 1, 14]],
+      intro: 'Take one rising search and match it with one thing you can sell.',
+      blocks: [
+        {do: ['Open <a href="https://newsroom.pinterest.com">Pinterest Predicts</a> and <a href="https://trends.pinterest.com">Pinterest Trends</a>.', 'Choose one rising search that fits your niche.', 'Match it with one product or link.', '+ Check live search results, three competitors and Pinterest Trends in your buyer\'s country before building.']},
+        {h: 'Examples from Pinterest Predicts 2027', table: [['Trend', 'Rising search', 'What to sell'], ['Swan Affair', 'swan wedding +125%', 'Invitation templates, custom coasters, decor links'], ['Hobby Hangs', 'cozy hobbies aesthetic +130%', 'Game-night guides, craft kits, board game links'], ['Room Service', 'hotel like bedroom +70%', 'Bedding links, personalised pillows'], ['DetourCore', 'road trip activities +40%', 'Trip planners, stickers, car organiser links'], ['Slumber Squads', 'matching pjs for friends +340%', 'Matching pajamas, party printables']]},
+        {notes: ['+ A percentage shows growth, not size. A small search can triple and still be small.', '+ After 2027, use the newest report.']},
+        {title: 'Test a trend before you build', own: 1, prompt: 'I am looking at the Pinterest trend [trend or rising search] for buyers in [country]. Check Pinterest Trends, live search results and three competitors. Tell me how big the search looks, not only how fast it is growing. Suggest three products I could sell for it and rank them by effort and price. Give sources, and mark your guesses.'}
+      ]},
+    {id: 'profile', group: 'Pinterest', paths: PIN, title: 'Day 2: build your profile and boards', colour: 0, art: [['phone', 140, 150, 1.15], ['person', 300, 160, 1.05]],
+      intro: 'Your name, bio and boards should use the same words your buyers type into search.',
+      blocks: [
+        {do: ['Create a free <strong>business</strong> account. It includes analytics.', 'Use your brand plus your main search phrase as the name, such as "Dream Like Cooking | Quick &amp; Healthy Recipes".', 'Add a short description, a simple logo and a banner.', 'Create 3-5 public boards named as real searches: "15 Minute Dinners", not "My Favourite Foods".', '+ Check the name, handle, domain and trademarks before using it.']},
+        {title: 'Name, bio, logo and banner', prompt: 'I sell [product] to [buyer] in [market]. My style is [style and colours]. Check Pinterest Trends and three competitors. Give five phrases buyers search and one need nobody meets, with sources, and mark your guesses. Then suggest five names, choose the best, and write a display name under 65 characters, a handle and a bio under 500. Make a bold logo that is clear in a small circle, and a matching wide banner.'}
+      ]},
+    {id: 'pins', group: 'Pinterest', paths: PIN, title: 'Day 3: make your first pins', colour: 1, art: [['pin', 110, 150, 1.05, -6], ['pin', 222, 142, 1.15], ['pin', 335, 150, 1.05, 6]],
+      intro: 'One promise per pin, large readable text, a clear photo and your website name.',
+      blocks: [
+        {h: 'Make one in Canva', do: ['Search "Pinterest pin" and choose a template.', 'Change the words, photo and colours.', 'Download at high quality without a transparent background.', 'Write a title under 100 characters that starts with the search phrase.', 'Write a description that explains what they get and uses related phrases naturally.', 'Link to the exact product shown.']},
+        {title: 'Make a batch of pins', prompt: 'Research what is trending on Pinterest in [niche]. Prepare [how many pins=21] pins, each with a vertical image, title under 100 characters, keyword-rich description and this link: [link]. Save the images with a CSV: Title, Media URL, Pinterest board, Description, Link, Publish date. Do not publish; I will schedule them.'},
+        {notes: ['+ The creator prefers 1080 x 1920. Pinterest recommends 1000 x 1500. Use 1000 x 1500, or test both.', '+ Pinterest can label any AI image it detects. Do not strip file data to dodge the label. Real photos are the honest way to avoid it.', '+ Never show food, results or products that differ from what the buyer gets.', '+ Claims like "50% off" must be true.']}
+      ]},
+    {id: 'earn', group: 'Pinterest', paths: PIN, title: 'Day 4: choose one way to earn', colour: 2, art: [['coin', 120, 170, 1.05], ['shirt', 250, 150, 1], ['doc', 365, 150, .95]],
+      intro: 'Pinterest itself does not pay. Your links do. Start with one way.',
+      blocks: [{tool: 'earn'}]},
+    {id: 'affiliate', group: 'Ways to earn on Pinterest', paths: ['aff'], title: 'Earn with affiliate links', colour: 3, art: [['box', 145, 160, 1.15], ['coin', 310, 175, 1.1]],
+      intro: 'You link to someone else\'s product and earn a share of each sale.',
+      blocks: [
+        {do: ['Join Amazon Associates, Walmart or Target, or search "[brand] affiliate program".', 'Get your tagged link and paste it into the pin\'s link box.', 'Mix in higher-priced items, because the commission is a small percentage.', '+ Disclose clearly on every pin, such as "#ad" or "affiliate link", plus Amazon\'s required statement where it applies.']},
+        {tool: 'commission'},
+        {h: 'Amazon rules to know', notes: ['+ Amazon reviews new accounts after three qualifying sales within 180 days. Your own orders do not count.', '+ Amazon\'s help page lists accepted social networks and does not name Pinterest, though many guides say organic pins are fine. Confirm with Amazon, or register a website or blog and link pins there.', '+ Do not shorten links or state fixed Amazon prices.']},
+        {title: 'Plan your affiliate pins', own: 1, prompt: 'My Pinterest niche is [niche] and my buyers are [buyer]. Suggest ten products I could link to as an affiliate, with a mix of low and high prices. For each, give the affiliate programme, its commission rate with a source, what I would earn on one sale, and one honest pin title. Mark anything you could not confirm. Add a clear disclosure line for each pin.'}
+      ]},
+    {id: 'digital', group: 'Ways to earn on Pinterest', paths: ['digital'], title: 'Sell a digital product', colour: 0, art: [['doc', 130, 150, 1.15, -5], ['laptop', 300, 165, 1]],
+      intro: 'Turn what you know into a PDF that people buy for $7-$10.',
+      blocks: [
+        {title: 'Choose the product', prompt: 'I help [audience] with [topic], from experience in [skill]. Suggest five digital products. For each, give the problem solved, contents and a fair price. Rank them.'},
+        {title: 'Let AI interview you first', own: 1, prompt: 'I am making [product name] for [audience]. Before you write anything, interview me. Ask 8-10 questions, one at a time, about my methods, stories and mistakes. If an answer is vague, push me for real detail. Then write the product in my voice, using only what I told you, and lay it out as a designed PDF. Mark anything you are unsure about so I can check it.'},
+        {do: ['Choose one product from the ranked list.', 'Answer the interview with real detail. Without it the product is generic.', 'Check every page of the PDF yourself.', 'Price it at $7-$10 for impulse buys.']},
+        {h: 'Put it on sale with Gumroad', do: ['Choose New product, then Digital product.', 'Add the name, price, description and cover.', 'Upload the PDF, publish and copy the link.', '+ Place a test order and check that the email and file arrive.']},
+        {h: 'Or use Shopify for more control', notes: ['Install the free Shopify Digital Products app, add the PDF, then set the title, images and price.', 'Turn off inventory tracking and shipping.', 'If the page shows "Default title" or "Sold out", fix the variant name and the inventory setting.', 'Never put the direct download link on a pin, because it skips payment.']}
+      ]},
+    {id: 'print', group: 'Ways to earn on Pinterest', paths: ['pod'], title: 'Sell print on demand', colour: 1, art: [['shirt', 150, 150, 1.25], ['box', 325, 165, 1]],
+      intro: 'You design it. A printer makes and ships each order.',
+      blocks: [
+        {do: ['Define one specific buyer: "women planning girls\' trips", not "women".', 'Install Printify in Shopify and sign in yourself.', 'Build 5-10 products as drafts.', '+ Order a sample before promoting.', '+ Check trademarks.', '+ Check delivery dates before selling for a holiday.', '+ Note the date and price at which the store trial renews.']},
+        {title: 'Your print-on-demand manager', prompt: 'Act as my print-on-demand manager for [product, buyer and brand]. Compare Printify providers on quality, reviews, options, cost and delivery time. Make [how many designs=10] original designs; check resolution, alignment and every print area. Write searchable titles and descriptions with verified materials, sizes and care. Work out profit after production, shipping and fees, and flag thin margins. Send them to Shopify as drafts. Ask me before publishing, spending or deleting.'},
+        {tool: 'shirt'},
+        {title: 'Design the store', prompt: 'Design a Shopify theme for [store name], for [buyer], using [colours, fonts and mood]. Lead with [product], price and a buy button. Add shop-by-occasion sections and an FAQ. Show me mobile and desktop previews and upload it as a draft.'},
+        {notes: ['Expect five to ten rounds of changes on the theme.']}
+      ]},
+    {id: 'web-app', group: 'Ways to earn on Pinterest', paths: ['web'], title: 'Sell a small web app', colour: 2, art: [['laptop', 165, 160, 1.15], ['phone', 340, 155, .95]],
+      intro: 'The creator\'s favourite, because subscriptions repeat. Example: a weekly meal planner at $5 a month.',
+      blocks: [
+        {title: 'Build the app', prompt: 'Build a [app idea=weekly meal planner] web app for [app users=busy families]. Features: [*features]. Save the user\'s data in their browser. Make a sales page that shows what it does, and the app itself. Prepare it for Netlify.'},
+        {do: ['Fill in three to five features, not twenty.', 'Try the app on your phone before anyone else sees it.', '+ Publish it free first to test demand.', '+ Add privacy, refund and cancellation pages.']},
+        {notes: ['+ The video\'s simple version puts a payment link on one page and the app on another, so anyone with the app\'s address can use it free. For real sales, add sign-in and a payment check on a server.', '+ Browser-only data is lost if the user clears it or changes device.']}
+      ]},
+    {id: 'daily', group: 'Keep it growing', paths: PIN, title: 'Do the daily routine', colour: 3, art: [['cal', 150, 150, 1.2], ['pin', 325, 150, 1.1, 5]],
+      intro: 'Thirty to sixty minutes a day, for two to four months, before you judge it.',
+      blocks: [
+        {h: 'Today', do: ['Post 3-5 new pins, spread across boards.', 'Save 10-20 strong pins from others to matching boards. Skip any that do not fit.']},
+        {notes: ['The creator saw almost nothing in month one, and says two to four months is normal.', '+ One scheduling company suggests a slower start for new accounts, 3-5 new pins a week. Build up gradually.', '+ Do not repeat the same image or automate saving, which can look like spam.']}
+      ]},
+    {id: 'review', group: 'Keep it growing', paths: PIN, title: 'Review every month', colour: 0, art: [['chart', 155, 150, 1.2], ['lens', 330, 150, 1.05]],
+      intro: 'Make more of what gets clicks and stop making what does not.',
+      blocks: [
+        {do: ['List pins by outbound clicks and saves, not only views.', 'Take the best 3-5. Work out why each worked: topic, photo, wording or board.', 'Make several new pins on each winning topic.', 'Stop making the weak kinds.']},
+        {title: 'Read my results', prompt: 'Here are my pin results: [*your pin results]. Which topics, titles and images get clicks? Suggest [how many new pins=10] new pins based on the winners.'},
+        {h: 'What the numbers mean', table: [['You see', 'Fix this'], ['Clicks but no sales', 'The product page or the price'], ['Views but no clicks', 'The pin\'s promise'], ['No views', 'The search phrases']]},
+        {notes: ['+ The table above is not from the videos.']}
+      ]},
+    {id: 'flipping', group: 'Other businesses', paths: ['flip'], title: 'Flip items for profit', colour: 1, art: [['crate', 145, 160, 1.25], ['coin', 325, 170, 1.05]],
+      intro: 'The fastest option. AI hunts for deals. You contact sellers, inspect and buy.',
+      blocks: [
+        {do: ['Pick one category you understand.', 'Set a maximum price, area, condition and minimum margin.', 'Check for deals twice a day.', 'Contact the seller, inspect the item and buy it yourself.']},
+        {title: 'Hunt for deals', prompt: 'Look for [category] deals near [area] on [marketplace=eBay and Facebook Marketplace] at 8am and 6pm, under [max price], in [condition]. Compare each with eBay SOLD prices for the same model from the last 30 days. Report only items that sold for at least [minimum margin]% more, with link, asking price, average sold price and a one-line reason. Do not contact sellers, make offers or buy.'},
+        {tool: 'flip'},
+        {notes: ['+ Always subtract fees, postage and repairs.', '+ If a site blocks automated searching, use its saved searches.']}
+      ]},
+    {id: 'leads', group: 'Other businesses', paths: ['leads'], title: 'Sell lead lists', colour: 2, art: [['map', 155, 150, 1.2], ['doc', 340, 155, 1]],
+      intro: 'Find the customers one industry wants, then sell that industry the list.',
+      blocks: [
+        {do: ['Pick one industry, then list who it sells to. Commercial cleaners sell to offices, dental clinics and gyms.', 'Build two lists: the leads, and the companies who would buy them.', 'Check every row.', 'Offer five free leads, then a monthly list.', 'Contact 10-15 businesses a day.']},
+        {title: 'List 1: the leads', prompt: 'I sell lead lists to [industry], whose customers are [customer types]. Find [how many leads] within [distance] of [city]. Record name, website, phone, address, and email only where their own site shows it. Leave a blank Verified column. Leave unconfirmed details empty; never guess.'},
+        {title: 'List 2: the buyers', prompt: 'Find [how many companies] [industry] companies in [city] with contact details from their own sites. Draft a short message to each offering five free leads. Send nothing until I approve.'},
+        {notes: ['Expect 300-400 contacts first, at about $40 a list. These are the creator\'s estimates.', '+ Follow local email and calling rules, identify the sender and honour opt-outs.']}
+      ]},
+    {id: 'faceless', group: 'Other businesses', paths: ['face'], title: 'Run a faceless Facebook page', colour: 3, art: [['chat', 160, 145, 1.2], ['phone', 335, 155, 1]],
+      intro: 'One topic, posted daily, with you approving every post.',
+      blocks: [
+        {do: ['Pick one topic you will not tire of.', 'Start with 3 image or text posts a day.', 'Move to 5-7 only if quality holds.', 'Approve every post before it goes out.']},
+        {title: 'Your page assistant', prompt: 'You help run my Facebook Page about [topic]. Every [day=day], find what is being shared most and draft [how many posts=3] posts, each with a short hook, a story under 120 words and one image. Show me all of them first. Each Monday, tell me what worked and what to make next.'},
+        {notes: ['Income starts only after monetization is approved.', '+ Meta reduces reach and can remove monetization for mostly unoriginal content. Add your own angle, check facts and never copy viral posts.']}
+      ]},
+    {id: 'safety', group: 'Before you go live', title: 'Follow the safety rules', colour: 0, art: [['shield', 160, 150, 1.25], ['laptop', 335, 165, .85]],
+      intro: 'Five rules that apply to every business here.',
+      blocks: [{h: 'Agree to each rule', do: ['AI drafts. I approve everything published or sent.', 'AI never negotiates, buys, sells or messages people by itself.', 'I check every price, fact, contact and product.', 'In Muse, I have turned off the option to improve its AI models, under Settings, then Data controls.', '+ I never paste passwords into a chat, and I keep home addresses and bank details out of prompts.']}]},
+    {id: 'first-week', group: 'Before you go live', title: 'Plan your first week', colour: 1, art: [['cal', 145, 150, 1.2], ['rocket', 325, 145, 1.05, 12]],
+      intro: 'Finish with a plan, one number to watch and a date to decide.',
+      blocks: [
+        {do: ['Write down the business you chose and why, in two or three sentences.', 'Make the first real thing: a pin, a list, a product page or a deal search.', 'Choose one number to watch.', 'Set a date to continue, change or stop.']},
+        {title: 'Write my first-week plan', own: 1, prompt: 'I have chosen this business: [your business]. I can give it [minutes per day] minutes a day. Write a seven-day plan. For each day, say what you will do, what I must do myself, and how many minutes it takes. Choose one number for me to watch. Set [decision date] as the day I decide whether to continue, change or stop, and say what result would point to each choice. Do not promise me any income.'}
+      ]}
+  ],
+  tools: h => {
+    const NAMES = {aff: 'Pinterest with affiliate links', digital: 'Pinterest with a digital product', pod: 'Pinterest with print on demand', web: 'Pinterest with a small web app', flip: 'Flipping', leads: 'Lead lists', face: 'A faceless Facebook page', all: 'Show every playbook'};
+    const FIRST = {flip: 'flipping', leads: 'leads', face: 'faceless'};
+    return {
+      picker: {
+        html: `<h2>Find the one that fits you</h2>${h.pick('k', 'money', 'Money you can start with', [['none', 'Nothing'], ['some', 'Under $50'], ['fifty', '$50 or more']])}${h.pick('k', 'when', 'When you need income', [['week', 'This week'], ['months', 'I can wait a few months']])}${h.pick('k', 'have', 'What sounds most like you', [['teach', 'I know something I can teach'], ['talk', 'I will contact people'], ['design', 'I like designing'], ['post', 'I will post daily on one topic'], ['patient', 'I have a little time each day']])}<div class="out" aria-live="polite"></div><div class="row"><button class="main" id="use">Use this plan</button></div>
+        <label class="field" style="max-width:360px">Or choose the plan yourself<select id="path">${['all', 'aff', 'digital', 'pod', 'web', 'flip', 'leads', 'face'].map(k => `<option value="${k}">${NAMES[k]}</option>`).join('')}</select></label>`,
+        init(t) {
+          let best;
+          const q = n => h.$(`input[name=${n}]:checked`, t)?.value, sync = () => h.$('#path').value = h.S().path;
+          h.picks('picker', t, () => {
+            const m = q('money'), w = q('when'), v = q('have'), out = h.$('.out', t);
+            best = null;
+            if (m && w && v) {
+              if (w == 'week') best = m == 'fifty' ? ['flip', 'You need money soon and can buy stock. Flipping is the fastest of the six, at days to a week in the creator\'s estimate. It is also the most hands-on.'] : ['leads', `Lead lists are free to start${v == 'talk' ? ' and you are willing to contact people' : ', but you will have to contact people'}. Be ready for 300-400 contacts first, so income this week is unlikely.`];
+              else best = {teach: ['digital', 'You have real know-how, and a PDF can carry it. It is easy to build and hard to sell, so Pinterest does the marketing.'], talk: ['leads', 'It is free, and success depends on contacting 10-15 businesses a day.'], design: ['pod', 'You design and the printer ships. Expect around $5-6 profit per shirt in the creator\'s estimate.'], post: ['face', 'You will post daily on one topic. Income comes only after monetization is approved.'], patient: ['aff', 'It is free and fits into 15-60 minutes a day. Expect little or nothing for 2-4 months.']}[v];
+            }
+            out.innerHTML = best ? `<strong>${NAMES[best[0]]}</strong>${best[1]}` : 'Answer all three to see one recommendation.';
+            h.$('#use').hidden = !best;
+          });
+          sync();
+          h.$('#use').onclick = () => { h.setPath(best[0]); sync(); h.toast(`Steps now follow: ${NAMES[best[0]]}.`); h.go(FIRST[best[0]] || 'niche'); };
+          h.$('#path').onchange = e => { h.setPath(e.target.value); h.go('pick'); h.toast(`Steps now follow: ${NAMES[e.target.value]}.`); };
+        }
+      },
+      earn: {
+        html: `<h2>Pick your first way to earn</h2>${h.pick('e', 'way', 'Only this one will stay in your steps', [['aff', 'Affiliate links'], ['digital', 'Digital product'], ['pod', 'Print on demand'], ['web', 'Small web app']])}<p class="out" aria-live="polite"></p><div class="row"><button class="main" id="earngo">Open that step</button></div>`,
+        init(t) {
+          const go = {aff: 'affiliate', digital: 'digital', pod: 'print', web: 'web-app'}, r = h.$$('input', t), now = () => h.$('input:checked', t)?.value;
+          const up = () => { const v = now(); h.$('#earngo').hidden = !v; h.$('.out', t).textContent = {aff: 'Free to join. You earn a small share of each sale, so higher-priced items matter.', digital: 'Free on Gumroad. You keep most of each $7-$10 sale, but you must make the product.', pod: 'Needs a store trial. Profit per item is thin, so check the sums before you publish.', web: 'Most work to build. Subscriptions repeat, but real sales need sign-in and a payment check.'}[v] || 'Choose one.'; };
+          r.forEach(e => { e.checked = e.value == h.S().path; e.onchange = () => { h.setPath(e.value); up(); }; });
+          h.$('#earngo').onclick = () => h.go(go[now()]); up();
+        }
+      },
+      commission: h.calc('commission', 'Do the maths first', 'Change the numbers to see what your links would earn. The starting numbers are an example.', [['price', 'Item price ($)', 150], ['rate', 'Commission (%)', 4], ['sales', 'Sales in a month', 10, 1]],
+        v => `<strong>${h.money(v.price * v.rate / 100 * v.sales)} a month</strong>That is ${h.money(v.price * v.rate / 100)} on each sale. At the same rate, a $17 item earns ${h.money(17 * v.rate / 100)}.`),
+      shirt: h.calc('shirt', 'Check the profit on one item', 'Copy the real costs from your printer and store. The starting numbers are an example.', [['price', 'Your price ($)', 25], ['make', 'Production ($)', 12], ['ship', 'Shipping you pay ($)', 5], ['fee', 'Payment and store fees ($)', 1.5]],
+        v => { const p = v.price - v.make - v.ship - v.fee, m = v.price ? p / v.price * 100 : 0; return `<strong>${h.money(p)} profit</strong>${p <= 0 ? 'You lose money on every sale. Raise the price or change the printer.' : `You keep ${Math.round(m)}% of the price, before any advertising or refunds.`}`; }),
+      flip: h.calc('flip', 'Check a deal before you buy', 'Use the average SOLD price, not the asking price. The starting numbers are an example.', [['sold', 'Average sold price ($)', 120], ['ask', 'You would pay ($)', 60], ['fee', 'Selling fees (%)', 13], ['post', 'Postage ($)', 12], ['fix', 'Repairs ($)', 5]],
+        v => { const p = v.sold * (1 - v.fee / 100) - v.ask - v.post - v.fix; return `<strong>${h.money(p)} profit</strong>${p <= 0 ? 'Skip this one.' : `That is ${v.ask ? Math.round(p / v.ask * 100) + '% on the money you put in' : 'all profit, since the item was free'}. The most you could pay and break even is ${h.money(Math.max(0, p + v.ask))}.`}`; })
+    };
+  }
+};
+
+</script>
+<script>
+// Shared engine. APP (title, key, steps, groups, paths) is defined just before this script.
+{
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* ---------- Pictures: small objects placed on a coloured ground ---------- */
+const lines = (x, y, w, n, c) => Array.from({length: n}, (_, i) => `<rect x="${x}" y="${y + i * 13}" width="${i == n - 1 ? w * .6 : w}" height="6" rx="3" fill="${c}"/>`).join('');
+const OBJ = {
+  phone: `<rect x="-42" y="-80" width="84" height="160" rx="15" fill="#1c1230"/><rect x="-35" y="-71" width="70" height="142" rx="8" fill="#fff"/><rect x="-28" y="-63" width="26" height="42" rx="5" fill="#ff8a5c"/><rect x="2" y="-63" width="26" height="26" rx="5" fill="#ffd257"/><rect x="2" y="-32" width="26" height="46" rx="5" fill="#53c7b0"/><rect x="-28" y="-16" width="26" height="30" rx="5" fill="#a98bff"/><rect x="-28" y="20" width="56" height="42" rx="5" fill="#e8e2f5"/>`,
+  laptop: `<rect x="-86" y="-60" width="172" height="110" rx="10" fill="#1c1230"/><rect x="-78" y="-52" width="156" height="94" rx="4" fill="#fff"/><rect x="-78" y="-52" width="156" height="17" fill="#d9ccff"/><rect x="-68" y="-25" width="62" height="56" rx="4" fill="#ffd257"/>${lines(4, -22, 62, 3, '#c9c0da')}<rect x="4" y="18" width="42" height="14" rx="7" fill="#ff5c7c"/><path d="M-106 50h212l-12 15h-188z" fill="#cfc6e2"/>`,
+  pin: `<rect x="-45" y="-68" width="90" height="136" rx="13" fill="#fff"/><path d="M-37-60h74v80h-74z" fill="#8fd6ff"/><circle cx="17" cy="-40" r="10" fill="#ffd257"/><path d="M-37 20v-22l24-24 20 22 13-12 17 17v19z" fill="#2f8f6a"/>${lines(-37, 31, 74, 2, '#1c1230')}`,
+  map: `<path d="M-90-48l58-16 62 18 60-18v104l-60 18-62-18-58 16z" fill="#fff"/><path d="M-32-64l62 18v104l-62-18z" fill="#e6f3df"/><path d="M-90 8c50-22 70 22 180-10" stroke="#ffd257" stroke-width="11" fill="none"/><path d="M0 24c-32-36-34-50-34-64a34 34 0 0168 0c0 14-2 28-34 64z" fill="#e8364f"/><circle cy="-40" r="13" fill="#fff"/>`,
+  calc: `<rect x="-50" y="-72" width="100" height="144" rx="13" fill="#1c1230"/><rect x="-39" y="-60" width="78" height="32" rx="6" fill="#c9f2df"/><text x="32" y="-36" text-anchor="end" font="" font-size="23" font-weight="700" fill="#1c1230" font-family="Outfit,sans-serif">$145</text>${[0,1,2,3].flatMap(r => [0,1,2].map(c => `<rect x="${-39 + c * 28}" y="${-18 + r * 21}" width="22" height="15" rx="4" fill="${c == 2 ? '#ff8a5c' : '#fff'}"/>`)).join('')}`,
+  mail: `<rect x="-76" y="-48" width="152" height="98" rx="9" fill="#fff"/><path d="M-76 42l58-48h36l58 48v0a9 9 0 01-9 8h-134a9 9 0 01-9-8z" fill="#ece5f8"/><path d="M-73-44L0 14l73-58z" fill="#d9ccff"/><circle cx="68" cy="-46" r="16" fill="#e8364f"/><text x="68" y="-39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Outfit,sans-serif">1</text>`,
+  doc: `<path d="M-52-72h74l30 30v114h-104z" fill="#fff"/><path d="M22-72v30h30z" fill="#cfc6e2"/>${lines(-38, -34, 74, 5, '#c9c0da')}<path d="M-34 50c10-18 14-14 14-4s10-12 18-4 12 2 20-4" fill="none" stroke="#5a24c0" stroke-width="4" stroke-linecap="round"/>`,
+  coin: `<ellipse cy="38" rx="42" ry="14" fill="#c98a14"/><path d="M-42 20h84v18h-84z" fill="#c98a14"/><ellipse cy="20" rx="42" ry="14" fill="#ffd257"/><path d="M-42 0h84v14a42 14 0 01-84 0z" fill="#dfa224"/><ellipse rx="42" ry="14" fill="#ffd257"/><circle cx="8" cy="-46" r="31" fill="#ffd257"/><circle cx="8" cy="-46" r="24" fill="#f5bb38"/><text x="8" y="-35" text-anchor="middle" font-size="32" font-weight="700" fill="#7a5000" font-family="Outfit,sans-serif">$</text>`,
+  cal: `<rect x="-60" y="-56" width="120" height="118" rx="12" fill="#fff"/><path d="M-60-24v-20a12 12 0 0112-12h96a12 12 0 0112 12v20z" fill="#e8364f"/><path d="M-32-66v20M32-66v20" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/>${[0,1,2].flatMap(r => [0,1,2,3].map(c => `<rect x="${-46 + c * 25}" y="${-12 + r * 23}" width="17" height="15" rx="4" fill="${r * 4 + c < 6 ? '#53c7b0' : '#e8e2f5'}"/>`)).join('')}`,
+  shirt: `<path d="M-32-60l-46 26 17 36 17-9v69h88v-69l17 9 17-36-46-26c-14 18-50 18-64 0z" fill="#fff"/><path d="M12 62h32v-69l17 9 17-36-46-26c-4 6-10 10-16 12z" fill="#e4dcf3"/><circle cy="6" r="19" fill="#ff8a5c"/><path d="M-19 10q9-10 19 0t19 0a19 19 0 01-38 0z" fill="#2b7fd6"/>`,
+  shield: `<path d="M0-74l60 20c4 62-16 104-60 128-44-24-64-66-60-128z" fill="#fff"/><path d="M0-74l60 20c4 62-16 104-60 128z" fill="#d9ccff"/><path d="M-26 0l19 20 34-40" fill="none" stroke="#2f8f6a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
+  lens: `<path d="M26 26l42 42" stroke="#1c1230" stroke-width="19" stroke-linecap="round"/><circle r="46" cx="-8" cy="-8" fill="#1c1230"/><circle r="35" cx="-8" cy="-8" fill="#c8ecff"/><path d="M-34-8a26 26 0 0126-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+  chat: `<path d="M-78-54h110a14 14 0 0114 14v46a14 14 0 01-14 14h-78l-24 22v-22h-8a14 14 0 01-14-14v-46a14 14 0 0114-14z" fill="#fff"/>${lines(-66, -36, 88, 3, '#c9c0da')}<path d="M0 34h72a13 13 0 0113 13v18a13 13 0 01-13 13h2v14l-18-14h-56a13 13 0 01-13-13v-18a13 13 0 0113-13z" fill="#1c1230"/><path d="M8 57h52" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  shop: `<path d="M-80-14h160v84h-160z" fill="#fff"/><path d="M-66 6h70v40h-70z" fill="#8fd6ff"/><path d="M-66 46l34-40h20l-34 40z" fill="#c8ecff"/><path d="M20 6h42v64h-42z" fill="#1c1230"/><circle cx="54" cy="40" r="3" fill="#ffd257"/>${[0,1,2,3,4].map(i => `<path d="M${-88 + i * 35.2}-54h35.2v36a17.6 14 0 01-35.2 0z" fill="${i % 2 ? '#fff' : '#e8364f'}"/>`).join('')}<path d="M-88-68h176v15h-176z" fill="#1c1230"/>`,
+  box: `<path d="M-66-26L0-54l66 28v66L0 72l-66-32z" fill="#d99a5b"/><path d="M0 4l66-30v66L0 72z" fill="#b97a3e"/><path d="M-66-26L0-54l66 28L0 4z" fill="#eebd86"/><path d="M-36-39L30-11v22l12-5v-22l-66-29z" fill="#fff"/>`,
+  chart: `<rect x="-76" y="-62" width="152" height="124" rx="12" fill="#fff"/>${[26,40,34,62,84].map((h, i) => `<rect x="${-62 + i * 26}" y="${48 - h}" width="18" height="${h}" rx="4" fill="${i == 4 ? '#e8364f' : '#a98bff'}"/>`).join('')}`,
+  camera: `<path d="M0 34l-34 62M0 34l34 62M0 34v62" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/><rect x="-28" y="-72" width="56" height="106" rx="10" fill="#1c1230"/><rect x="-22" y="-63" width="44" height="86" rx="5" fill="#ffd9c7"/><circle cy="-30" r="13" fill="#7a4326"/><path d="M-22 23v-9c4-26 40-26 44 0v9z" fill="#53c7b0"/><circle cx="14" cy="-55" r="4" fill="#e8364f"/>`,
+  person: `<path d="M-50 78c0-62 20-78 50-78s50 16 50 78z" fill="#ffd257"/><path d="M0 0c30 0 50 16 50 78H18z" fill="#eeb52f"/><path d="M-12-14h24v20a12 9 0 01-24 0z" fill="#6f3d22"/><circle cy="-36" r="29" fill="#8a4f2e"/><path d="M-31-34c-6-44 68-46 62 0-8-16-44-20-62 0z" fill="#1c1230"/><circle cy="-73" r="14" fill="#1c1230"/><path d="M-9-24q9 9 18 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  light: `<path d="M0 40v56M0 96l-28 10M0 96l28 10" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/><circle r="44" fill="none" stroke="#fff" stroke-width="15"/><circle r="44" fill="none" stroke="#ffe9a8" stroke-width="5"/>`,
+  crate: `<path d="M-60-20h120l-12 70h-96z" fill="#d99a5b"/><path d="M-60-20h120l-3 16H-57z" fill="#b97a3e"/><rect x="-38" y="-62" width="34" height="42" rx="4" fill="#e8364f"/><rect x="-30" y="-54" width="18" height="18" rx="9" fill="#fff"/><path d="M6-20v-30a14 14 0 0128 0v30z" fill="#2b7fd6"/>`,
+  rocket: `<path d="M-19 44l19 44 19-44z" fill="#ff8a5c"/><path d="M-26 20l-24 36h100l-24-36z" fill="#e8364f"/><path d="M0-84c42 40 34 90 24 130h-48c-10-40-18-90 24-130z" fill="#fff"/><path d="M0-84c42 40 34 90 24 130h-24z" fill="#ddd3ef"/><circle cy="-22" r="14" fill="#2b7fd6"/>`
+};
+const scene = s => {
+  const [bg, shape, ground] = APP.colours[s.colour];
+  return `<svg viewBox="0 0 440 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 0h440v300H0z" fill="${bg}"/><circle cx="250" cy="150" r="138" fill="${shape}"/><path d="M0 300C70 232 250 214 440 238V300z" fill="${ground}"/>${s.art.map(([n, x, y, k = 1, r = 0]) => `<ellipse cx="${x}" cy="${y + 84 * k}" rx="${66 * k}" ry="${9 * k}" fill="#0002"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${OBJ[n]}</g>`).join('')}</svg>`;
+};
+
+/* ---------- Saved choices (this browser only) ---------- */
+let S = {path: 'all', done: {}, tick: {}, blank: {}, tool: {}, rate: 1, voice: ''};
+const save = () => { try { localStorage.setItem(APP.key, JSON.stringify(S)); } catch {} };
+const load = d => {
+  let saved = d;
+  if (!saved) try { saved = JSON.parse(localStorage.getItem(APP.key)); } catch {}
+  if (saved) S = {...S, ...saved};
+};
+const visible = () => APP.steps.filter(s => S.path == 'all' || !s.paths || s.paths.includes(S.path));
+let toastTimer;
+const toast = t => { $('#toast').textContent = t; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hidden = true, 3500); };
+
+/* ---------- Prompts with blanks: [label], [label=default], [*long answer] ---------- */
+const parse = t => [...t.matchAll(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g)].map(m => ({long: !!m[1], label: m[2], def: m[3] || ''}));
+const val = f => (S.blank[f.label] ?? f.def).trim();
+const plain = t => t.replace(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g, (_, l, label, def = '') => val({label, def}) || `[${label}]`);
+const PROMPTS = {};
+APP.steps.forEach(s => s.blocks.forEach((b, i) => { if (b.prompt) PROMPTS[b.id = `${s.id}-p${i}`] = b; }));
+const promptText = p => p.prompt.split(/(?<=[.?!:])\s+(?=[A-Z\[\d])/).map(q => `<span class="s">${esc(q).replace(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g, (_, l, label, def = '') => {
+  const raw = label.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)), v = val({label: raw, def});
+  return v ? `<b>${esc(v)}</b>` : `<b class="empty">${label}</b>`;
+})}</span>`).join(' ');
+const status = p => {
+  const left = new Set(parse(p.prompt).filter(f => !val(f)).map(f => f.label)).size, words = plain(p.prompt).split(/\s+/).length;
+  return (left ? `${left} blank${left > 1 ? 's' : ''} to fill` : 'Ready to use') + (p.max ? `, ${words} of ${p.max} words` : '');
+};
+const promptCard = p => {
+  const seen = new Set(), fs = parse(p.prompt).filter(f => !seen.has(f.label) && seen.add(f.label));
+  return `<article class="prompt" data-p="${p.id}"><header><h3 data-say>${p.title}</h3><span class="st">${status(p)}</span></header>
+  ${p.own ? `<p style="padding:12px 18px 0"><span class="tag">Added</span>${APP.ownNote}</p>` : ''}
+  ${fs.length ? `<div class="fields">${fs.map((f, i) => `<label class="field${f.long ? ' wide' : ''}">${esc(f.label[0].toUpperCase() + f.label.slice(1))}${f.long ? `<textarea id="${p.id}-${i}" data-b="${esc(f.label)}">${esc(S.blank[f.label] ?? f.def)}</textarea>` : `<input id="${p.id}-${i}" data-b="${esc(f.label)}" value="${esc(S.blank[f.label] ?? f.def)}" autocomplete="off">`}</label>`).join('')}</div>` : ''}
+  <p class="text">${promptText(p)}</p>
+  <div class="row"><button class="main" data-act="read">Read aloud</button><button data-act="copy">Copy ${p.kind || 'prompt'}</button>${fs.length ? '<button data-act="clear">Clear blanks</button>' : ''}</div></article>`;
+};
+
+/* ---------- Blocks ---------- */
+const added = t => t.startsWith('+ ') ? `<span class="tag">Added</span>${t.slice(2)}` : t;
+const block = (b, s, i) => {
+  const head = b.h ? `<h2 data-say>${b.h}</h2>` : '';
+  if (b.prompt) return promptCard(b);
+  if (b.p) return `<section>${head}<p data-say>${added(b.p)}</p></section>`;
+  if (b.do) return `<section>${head || '<h2 data-say>Do this</h2>'}<ul class="do">${b.do.map((t, j) => `<li><label><input type="checkbox" id="${s.id}-${i}-${j}" ${S.tick[`${s.id}-${i}-${j}`] ? 'checked' : ''}><span data-say>${added(t)}</span></label></li>`).join('')}</ul></section>`;
+  if (b.notes) return `<section>${head || '<h2 data-say>Good to know</h2>'}<ul class="notes">${b.notes.map(t => `<li data-say>${added(t)}</li>`).join('')}</ul></section>`;
+  if (b.table) return `<section>${head}<div class="scroll"><table class="stack"><thead><tr>${b.table[0].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr data-say data-text="${esc(r.map((c, j) => j ? `${b.table[0][j]}: ${c}` : c).join('. '))}">${r.map((c, j) => `<td data-l="${b.table[0][j]}"><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  if (b.tool) return `<section class="tool" data-tool="${b.tool}">${TOOLS[b.tool].html}</section>`;
+  return '';
+};
+
+/* ---------- Reading aloud ---------- */
+const R = {list: [], i: 0, run: 0, on: false, utter: null};
+const synth = window.speechSynthesis;
+const speakable = t => t.replace(/(\d)\s?-\s?(\$?\d)/g, '$1 to $2').replace(/\+(\d+)%/g, 'up $1 percent').replace(/ x (?=\d)/g, ' by ').replace(/#ad\b/g, 'hashtag ad').replace(/\s+/g, ' ').trim();
+const sayText = el => {
+  if (el.dataset.text) return speakable(el.dataset.text);
+  const c = el.cloneNode(true);
+  $$('.empty', c).forEach(b => b.textContent = `blank: ${b.textContent}`);
+  $$('.tag', c).forEach(b => b.textContent = 'Added. ');
+  return speakable(c.textContent);
+};
+const pieces = el => { // long passages are cut into sentences, since some browsers stop after 15 seconds
+  const t = sayText(el), out = [];
+  for (const q of t.split(/(?<=[.?!])\s+/)) { if (out.length && (out.at(-1) + q).length < 170) out[out.length - 1] += ' ' + q; else out.push(q); }
+  return out.filter(Boolean).map(text => ({text, el}));
+};
+const voices = () => {
+  const vs = synth ? synth.getVoices() : [], en = vs.filter(v => /^en/i.test(v.lang)), list = en.length ? en : vs;
+  $('#voice').innerHTML = `<option value="">Default voice</option>` + list.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name.replace(/^(Microsoft|Google) /, ''))}</option>`).join('');
+  $('#voice').value = S.voice; if ($('#voice').selectedIndex < 0) $('#voice').value = '';
+};
+const mark = el => { $$('.now').forEach(n => n.classList.remove('now')); if (el) { el.classList.add('now'); const r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 110) el.scrollIntoView({block: 'center', behavior: 'smooth'}); } };
+const showPlayer = () => { $('#player').hidden = false; $('#pause').textContent = R.on ? 'Pause' : 'Resume'; $('#saying').textContent = R.list[R.i]?.text || ''; };
+const stop = () => { R.run++; R.on = false; synth?.cancel(); mark(); $('#player').hidden = true; };
+const pause = () => { R.run++; R.on = false; synth.cancel(); showPlayer(); };
+const play = () => {
+  const run = ++R.run, item = R.list[R.i];
+  synth.cancel();
+  if (!item) return stop();
+  R.on = true; mark(item.el); showPlayer();
+  const u = R.utter = new SpeechSynthesisUtterance(item.text);
+  const v = synth.getVoices().find(v => v.voiceURI == S.voice);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+  u.rate = +S.rate;
+  let started = false;
+  u.onstart = () => started = true;
+  u.onend = () => { if (run == R.run) { R.i++; play(); } };
+  u.onerror = e => { if (run == R.run) { pause(); toast('Reading stopped. Press Resume, or try another voice.'); } };
+  setTimeout(() => { if (run == R.run) synth.speak(u); }, 40);
+  setTimeout(() => { if (run == R.run && !started && !synth.speaking) { stop(); toast('No voice is available here. Open this page in Chrome, Edge or Safari to hear it.'); } }, 5000);
+};
+const read = els => {
+  if (!synth || !window.SpeechSynthesisUtterance) return toast('This browser cannot read aloud. Open this page in Chrome, Edge or Safari to hear it.');
+  R.list = els.flatMap(pieces); R.i = 0; play();
+};
+
+/* ---------- Views ---------- */
+let cur;
+const nav = () => {
+  const vs = visible();
+  $('nav').innerHTML = APP.groups.map(g => {
+    const ss = vs.filter(s => s.group == g);
+    return ss.length ? `<h2>${g}</h2>` + ss.map(s => `<a href="#${s.id}" class="${S.done[s.id] ? 'done' : ''}" ${cur == s.id ? 'aria-current="page"' : ''}><i></i><span>${s.title}${S.done[s.id] ? '<span style="position:absolute;clip-path:inset(50%)"> (done)</span>' : ''}</span></a>`).join('') : '';
+  }).join('') + `<h2>Library</h2><a href="#all-prompts" ${cur == 'all-prompts' ? 'aria-current="page"' : ''}><span>All ${Object.keys(PROMPTS).length} prompts</span></a>`;
+  $('#count').textContent = `${vs.filter(s => S.done[s.id]).length} of ${vs.length} steps done`;
+};
+const show = () => {
+  stop();
+  document.documentElement.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
+  const id = location.hash.slice(1), vs = visible();
+  if (id == 'all-prompts') {
+    cur = id;
+    $('main').innerHTML = `<div class="body"><h1>All prompts</h1><p>Fill the blanks once and they carry over to every prompt that uses the same detail.</p><label class="field">Search prompts<input id="find" type="search" autocomplete="off"></label>${Object.values(PROMPTS).map(promptCard).join('')}<p id="none" hidden>No prompt matches that search.</p></div>`;
+    $('#find').oninput = e => { const q = e.target.value.toLowerCase(); let n = 0; $$('.prompt').forEach(c => { const hit = c.textContent.toLowerCase().includes(q); c.hidden = !hit; n += hit; }); $('#none').hidden = n > 0; };
+  } else {
+    const s = APP.steps.find(s => s.id == id) || vs.find(s => !S.done[s.id]) || vs[0], i = vs.indexOf(s);
+    cur = s.id;
+    const [bg, , , ink] = APP.colours[s.colour];
+    $('main').innerHTML = `<div class="scene" style="background:${bg};color:${ink}"><div><h1 data-say>${s.title}</h1><p data-say>${s.intro}</p><button id="readstep">Read this step aloud</button></div>${scene(s)}</div>
+    <div class="body">${s.blocks.map((b, j) => block(b, s, j)).join('')}
+    <div class="row end">${i > 0 ? `<button data-go="${vs[i - 1].id}">Back</button>` : '<span></span>'}<button class="main" id="next">${i < vs.length - 1 ? `Done, next: ${vs[i + 1].title}` : S.done[s.id] ? 'Finished' : 'Finish'}</button></div>
+    <p class="src">${APP.source}</p></div>`;
+    $('#readstep').onclick = () => read($$('main [data-say], main .text .s'));
+    $('#next').onclick = () => { S.done[s.id] = 1; save(); if (i < vs.length - 1) go(vs[i + 1].id); else { nav(); $('#next').textContent = 'Finished'; toast('All steps done. Your ticks and answers are saved in this browser.'); } };
+    $$('[data-tool]').forEach(t => TOOLS[t.dataset.tool].init?.(t));
+  }
+  nav(); scrollTo({top: 0, behavior: 'instant'});
+};
+const go = id => { if (location.hash == '#' + id) show(); else location.hash = id; };
+const setPath = p => { S.path = p; save(); nav(); };
+
+/* ---------- Small calculators: number fields in, one answer out ---------- */
+const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const calc = (id, title, intro, fields, out) => ({
+  html: `<h2>${title}</h2><p>${intro}</p><div class="fields">${fields.map(([k, l, d, step = 'any']) => `<label class="field">${l}<input type="number" inputmode="decimal" min="0" step="${step}" id="${id}-${k}" data-k="${k}" data-d="${d}"></label>`).join('')}</div><p class="out" aria-live="polite"></p>`,
+  init(t) {
+    const st = S.tool[id] ||= {}, up = () => { const v = {}; $$('input', t).forEach(e => v[e.dataset.k] = Math.max(0, +e.value || 0)); $('.out', t).innerHTML = out(v); };
+    $$('input', t).forEach(e => { e.value = st[e.dataset.k] ?? e.dataset.d; e.oninput = () => { st[e.dataset.k] = e.value; save(); up(); }; });
+    up();
+  }
+});
+const pick = (id, name, legend, opts, type = 'radio') => `<fieldset class="pick"><legend>${legend}</legend><div>${opts.map(([v, l]) => `<label><input type="${type}" name="${name}" id="${id}-${name}-${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`;
+const picks = (id, t, up) => { // remembers radio and checkbox answers
+  const st = S.tool[id] ||= {};
+  $$('input[type=radio],input[type=checkbox]', t).forEach(e => { if (st[e.id] !== undefined) e.checked = st[e.id]; e.onchange = () => { $$('input[type=radio],input[type=checkbox]', t).forEach(x => st[x.id] = x.checked); save(); up(); }; });
+  up();
+};
+const TOOLS = APP.tools({calc, pick, picks, money, $, $$, S: () => S, save, setPath, go, toast, visible, steps: APP.steps});
+
+/* ---------- Events ---------- */
+document.addEventListener('input', e => {
+  const b = e.target.dataset.b; if (b === undefined) return;
+  S.blank[b] = e.target.value; save();
+  if (R.list.length && !$('#player').hidden) stop();
+  $$('[data-b]').forEach(x => { if (x != e.target && x.dataset.b == b) x.value = e.target.value; });
+  $$('.prompt').forEach(c => { const p = PROMPTS[c.dataset.p]; $('.text', c).innerHTML = promptText(p); $('.st', c).textContent = status(p); });
+});
+document.addEventListener('change', e => { if (e.target.closest('.do')) { S.tick[e.target.id] = e.target.checked; save(); } });
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  if (e.target.closest('nav a')) { document.documentElement.classList.remove('open'); }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const c = a.closest('.prompt'), p = PROMPTS[c.dataset.p];
+  if (a.dataset.act == 'read') read($$('.text .s', c));
+  if (a.dataset.act == 'clear') { parse(p.prompt).forEach(f => delete S.blank[f.label]); save(); stop(); $$('.prompt').forEach(k => k.outerHTML = promptCard(PROMPTS[k.dataset.p])); }
+  if (a.dataset.act == 'copy') {
+    const left = status(p);
+    try { await navigator.clipboard.writeText(plain(p.prompt)); toast('Copied. ' + left + '.'); }
+    catch { const r = document.createRange(); r.selectNodeContents($('.text', c)); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Copying is blocked here. The text is selected, so press Copy on your device.'); }
+  }
+});
+$('#menu').onclick = () => { const o = document.documentElement.classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
+$('#pause').onclick = () => R.on ? pause() : play();
+$('#prev').onclick = () => { R.i = Math.max(0, R.i - 1); play(); };
+$('#skip').onclick = () => { R.i++; play(); };
+$('#stop').onclick = stop;
+$('#rate').onchange = e => { S.rate = e.target.value; save(); if (R.on) play(); };
+$('#voice').onchange = e => { S.voice = e.target.value; save(); if (R.on) play(); };
+addEventListener('hashchange', show);
+addEventListener('pagehide', () => synth?.cancel());
+const start = d => { load(d); $('#rate').value = S.rate; voices(); synth?.addEventListener?.('voiceschanged', voices); show(); };
+window.claude?.hot?.snapshot?.(() => S);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script></body></html>

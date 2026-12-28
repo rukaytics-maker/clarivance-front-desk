@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UGC brand deals</title>
+<meta name="claude:search" content="A step-by-step guide app for earning from UGC, short videos made for brands: vetting campaigns, applying, scripting a 30-second video and getting paid. Each step has a picture, a checklist and fill-in prompts that can be copied or read aloud, plus an hourly rate calculator and a 30-second practice timer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#c81e5b;--link:light-dark(#ae164c,#ff94b8);--tint:light-dark(#ffecf2,#421a2b);--mark:#ffe08a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130f1c);--ink:light-dark(#1c1230,#f0ebfa);--soft:light-dark(#5a5168,#b8afc9);--card:light-dark(#fff,#1d172a);--line:light-dark(#ded8ea,#3a3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3,.logo{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:24px}h3{font-size:19px}
+p{margin:0;max-width:68ch}a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.main{background:var(--c);border-color:var(--c);color:#fff}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 16px;padding:10px 16px}
+.logo{font-size:18px;font-weight:700;margin-right:auto}
+#count{font-size:14px;color:var(--soft);white-space:nowrap}
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
+nav h2{font-size:15px;margin:18px 10px 6px;color:var(--soft)}nav h2:first-child{margin-top:0}
+nav a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.25;font-size:15px}
+nav a:hover{background:var(--tint)}nav a[aria-current]{background:var(--c);color:#fff;font-weight:600}
+nav i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;opacity:.45}
+nav a.done i{opacity:1;background:linear-gradient(currentColor,currentColor) center/8px 8px no-repeat}
+#menu{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:300px;overflow:hidden}
+.scene>div{padding:clamp(24px,4vw,48px);display:grid;gap:14px;align-content:center;justify-items:start}
+.scene svg{width:100%;height:100%;min-height:230px;display:block}
+.scene p{font-size:17px}.scene button{background:#fff;color:#1c1230;border-color:#fff}
+.body{padding:clamp(22px,3.5vw,44px);display:grid;gap:34px;max-width:980px}
+section{display:grid;gap:14px}
+ul,ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:74ch}
+.do label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:8px 0;cursor:pointer}
+.do input{appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--soft);border-radius:7px;background:var(--card)}
+.do input:checked{background:var(--c);border-color:var(--c);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l4 4 7-8' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E")}
+.do{gap:0}.do li{border-bottom:1px solid var(--line)}.do li:last-child{border:0}
+.do input:checked+span{color:var(--soft)}
+.notes li{padding-left:20px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:0 7px;background:var(--tint);color:var(--link);margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}td:first-child{font-weight:600}
+.prompt{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--card)}
+.prompt>header{position:static;border:0;background:var(--tint);padding:14px 18px;flex-wrap:wrap}
+.prompt>header h3{margin-right:auto}.prompt>header span{font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px;padding:16px 18px 0}
+.field{display:grid;gap:4px;align-content:start;font-size:14px;font-weight:600}
+.field input,.field select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 11px;font-size:16px;font-weight:400}
+textarea{resize:vertical;min-height:92px}.wide{grid-column:1/-1}
+.text{padding:18px;font-size:18px;line-height:1.6;white-space:pre-wrap;max-width:none;overflow-wrap:anywhere}
+.text b{font-weight:600;background:var(--tint);color:var(--link);border-radius:4px;padding:1px 4px}.text b.empty{background:none;outline:1.5px dashed var(--link);outline-offset:-1px}
+.now{background:var(--mark);color:#1c1230;border-radius:4px;box-shadow:0 0 0 4px var(--mark)}.now *{color:#1c1230!important;background:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.prompt>.row{padding:0 18px 18px}
+.tool{background:var(--tint);border-radius:16px;padding:clamp(16px,3vw,26px);gap:16px}
+.tool .fields{padding:0}.out{font-size:17px}.out strong{display:block;font:700 34px/1.1 Outfit,sans-serif;color:var(--link)}
+.pick{border:0;padding:0;margin:0}.pick legend{font-weight:600;padding:0;margin-bottom:8px}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:block;padding:10px 15px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);line-height:22px}
+.pick input:checked+span{background:var(--c);border-color:var(--c);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.line{display:grid;gap:8px}.seg{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 12px;border-radius:9px;background:var(--card);border:1.5px solid transparent}.seg.on{border-color:var(--c);background:var(--c);color:#fff}
+.end{border-top:1px solid var(--line);padding-top:24px;justify-content:space-between}
+.src{font-size:14px;color:var(--soft)}
+#player{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(680px,calc(100% - 24px));background:#1c1230;color:#fff;border-radius:16px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 8px 30px #0006}
+#player button,#player select{background:#34264f;border:1px solid #57457c;color:#fff;min-height:44px;border-radius:10px;padding:6px 12px}
+#player p{flex:1 1 150px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}
+#voice{max-width:150px}
+#toast{position:fixed;z-index:10;left:50%;top:76px;transform:translateX(-50%);background:#1c1230;color:#fff;padding:12px 18px;border-radius:10px;max-width:calc(100% - 32px);width:max-content}
+@media(max-width:860px){.shell{display:block}#menu{display:block}nav{display:none;position:fixed;inset:65px 0 0;height:auto;z-index:8;background:var(--bg);border:0;padding-bottom:100px}.open nav{display:block}.open{overflow:hidden}}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr)}.scene>div{padding:24px 16px 6px}.scene svg{height:230px}.body{padding:24px 16px}#count{display:none}.prompt .row button{flex:1 1 auto}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em 1fr;gap:10px}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(min-width:601px){#player{width:min(760px,calc(100% - 24px));flex-wrap:nowrap}}
+@media(max-width:600px){#player p{display:none}#player button{flex:1 1 20%;padding:6px 4px}#player select{flex:1 1 40%;max-width:none}}
+</style></head><body>
+<header><div class="logo">UGC brand deals</div><span id="count"></span><button id="menu" aria-expanded="false">Steps</button></header>
+<div class="shell"><nav aria-label="Steps"></nav><main></main></div>
+<div id="player" role="region" aria-label="Reading aloud" hidden><p id="saying"></p><button id="prev" aria-label="Previous sentence">Back</button><button id="pause">Pause</button><button id="skip" aria-label="Next sentence">Skip</button><button id="stop">Stop</button><select id="rate" aria-label="Reading speed"><option value="0.8">Slow</option><option value="1">Normal</option><option value="1.25">Fast</option><option value="1.5">Faster</option></select><select id="voice" aria-label="Voice"></select></div>
+<div id="toast" role="status" hidden></div>
+<script>
+const APP = {
+  key: 'clarivance-ugc-brand-deals',
+  colours: [['#c81e5b','#dc4a7e','#971242','#fff'],['#ffb84d','#ffd08a','#e8952a','#2b0f1c'],['#ff9ebb','#ffc2d4','#ee7197','#2b0f1c'],['#63c9c0','#93ddd6','#38a299','#2b0f1c']],
+  ownNote: 'Written for this app from the step above.',
+  source: `Based on a 17-second Facebook reel by Faithy.marketing (<a href="https://www.facebook.com/reel/2297464121180261">watch it</a>). The reel gives only the basic path: open SideShift, make a free account, click Explore, scroll the campaigns, apply, wait for replies, make videos. Everything else here, including every prompt, was added to make that path usable.`,
+  groups: ['Prepare', 'Win the work', 'Deliver and get paid'],
+  steps: [
+    {id: 'money', group: 'Prepare', title: 'Be honest about the money', colour: 0, art: [['camera', 145, 145, 1.15], ['coin', 310, 175, 1.15]],
+      intro: 'UGC means user-generated content: short, natural-looking videos you make for a brand. It can pay, but the big numbers are rare.',
+      blocks: [
+        {h: 'What the reel shows, and what is usual', table: [['Source', 'Pay'], ['Standout campaign in the reel', '$5,000 a month'], ['Other campaigns visible in it', 'About $10-$40 per post, or $3 per 1,000 views'], ['SideShift\'s own figures, as quoted by reviewers in 2026', '$200-$2,000 a month plus $1-$4 per 1,000 views']]},
+        {notes: ['The reel also shows a leaderboard with six-figure totals. Those are standouts too.', 'The reel ends by offering a link to people who comment, so it may be a referral promotion.', 'Many of the reviewers quoting SideShift\'s figures compete with SideShift.', 'Reported problems: slow or inconsistent payments, difficulty for beginners, and heavy competition.', 'Ratings are split. One reviewer, who runs a competing platform, recorded about 4.8 on the App Store and 3.2 on Trustpilot on 26 December 2026.']},
+        {do: ['Check the platform\'s current terms, fees and recent reviews before relying on it.', 'Decide how many hours a week you can give this without counting on the income.']},
+        {title: 'Check a platform before joining', prompt: 'I am thinking of joining [platform=SideShift] to find paid UGC work from [country]. Check its current terms, fees, payment timing and minimum age. Summarise recent reviews from the App Store, Trustpilot and creators, both good and bad. Say which reviewers compete with it or earn from referrals. Give links, and mark anything you could not confirm.'}
+      ]},
+    {id: 'ready', group: 'Prepare', title: 'Get your samples ready', colour: 1, art: [['light', 120, 135, 1.1], ['person', 240, 160, 1.05], ['camera', 360, 150, .95]],
+      intro: 'Three good samples matter more than followers. Use products you already own.',
+      blocks: [
+        {h: 'Know your answers', do: ['Your country and age. Platforms generally require adults, and campaigns limit countries.', 'The topics you know.', 'Whether you will show your face.', 'Any videos you already have.']},
+        {title: 'Write my two-line bio', prompt: 'Write a two-line UGC creator bio for me. I am in [country] and I know about [topics you know]. I [show my face or not=am happy to show my face]. Say who I am, what I make and who it suits. Use plain words and only what I told you. Give me three versions.'},
+        {title: 'Plan three sample videos', prompt: 'I own these products: [*products you own]. Plan three 30-second vertical UGC sample videos, one for each of the best three. For each, give the hook, the shots, the words I say and the on-screen captions. Keep every claim to things I can truly show. Label each one as a sample, and never imply that the brand paid me.'},
+        {do: ['Film three samples about products you already own.', 'Label them as samples.', 'Put your bio and samples on a simple portfolio page or in a folder.']}
+      ]},
+    {id: 'find', group: 'Win the work', title: 'Find campaigns', colour: 2, art: [['phone', 145, 150, 1.2], ['lens', 315, 155, 1.15]],
+      intro: 'Open Explore, scroll the campaigns, and collect the ones that match your country and topics.',
+      blocks: [
+        {do: ['Open SideShift and create the free account yourself. Never give your password to an AI.', 'Click Explore.', 'Collect campaigns that match your country and topics.', 'For each, record the brand, pay, pay type, number of videos, platform, eligible countries, deadline, usage rights and link.', 'Skip the paid upgrade until free applications have produced replies.']},
+        {title: 'Sort campaigns into a table', prompt: 'Here are campaigns I copied from [platform=SideShift]: [*campaign details]. Put them in a table with brand, pay, pay type, number of videos, platform, eligible countries, deadline, usage rights and link. Leave a cell empty if the detail is missing; never guess. Remove any that do not accept creators in [country]. List what I should ask each brand.'}
+      ]},
+    {id: 'vet', group: 'Win the work', title: 'Vet before you apply', colour: 3, art: [['shield', 150, 150, 1.25], ['calc', 325, 155, 1.05]],
+      intro: 'Work out the real hourly rate, then look for terms that cost you later.',
+      blocks: [
+        {tool: 'rate'},
+        {h: 'Check the terms', do: ['Is pay fixed, per view, or both? Is there a minimum number of views?', 'Must you post on your own account, or create a new one? For how long must posts stay up?', 'Can the brand run the video as an ad, and for how long? Ad use or exclusivity should cost more.', 'How many revisions?', 'When and how is payment made?', 'Does the brand have a real website and product?']},
+        {h: 'Walk away from', notes: ['Upfront fees.', 'Requests for passwords or bank logins.', 'Buying stock with a promise of repayment.', 'Moving to a private chat before terms are written.', 'Claims you cannot honestly make.']},
+        {title: 'Rank my campaigns', prompt: 'Here are the campaigns I found: [*campaign details]. I am in [country], I know [topics you know], and a video takes me about [hours per video] hours in total. For each, work out the guaranteed pay divided by my hours, counting view bonuses as zero. List anything unclear about pay, revisions, ad use, exclusivity and how long posts stay up. Flag any warning signs. Then label each Apply, Maybe or Skip, with one reason. Do not guess missing terms; tell me what to ask.'}
+      ]},
+    {id: 'apply', group: 'Win the work', title: 'Apply in your own voice', colour: 0, art: [['mail', 160, 150, 1.25], ['person', 335, 160, 1]],
+      intro: 'Under 100 words, about this product, with one video idea.',
+      blocks: [
+        {h: 'What goes in it', notes: ['One specific thing about this product or its customer.', 'Why you suit it, using only true experience.', 'One video idea, with its opening line.', 'A link to the closest sample.']},
+        {title: 'My application', kind: 'application', max: 100, prompt: 'Hi [brand] team, I noticed [one specific thing about the product]. I suit this because [your true experience]. My idea is a 30-second video that opens with: "[opening line]" Here is my closest sample: [sample link]. Would you like me to send a full script?'},
+        {title: 'Draft applications for me', prompt: 'Write an application for this campaign: [*brand brief]. About me: [*two-line bio and true experience]. My closest sample: [sample link]. Keep it under 100 words, in my voice. Include one specific thing about the product or its customer, why I suit it, one video idea with its opening line, and the sample link. Use only what I told you. Show it to me; do not send it.'},
+        {do: ['Read the terms. "Apply" may say "Sign &amp; apply", which can mean agreeing to a contract.', 'Press the button yourself.', 'Change each application. Do not send identical ones.', 'Apply to the best matches first, because free accounts may have a daily limit.']}
+      ]},
+    {id: 'video', group: 'Deliver and get paid', title: 'Make the 30-second video', colour: 1, art: [['camera', 145, 145, 1.2], ['light', 260, 135, 1.05], ['box', 365, 175, .85]],
+      intro: 'One idea, five parts, about 65-80 spoken words.',
+      blocks: [
+        {tool: 'timer'},
+        {title: 'Write the script and shot list', prompt: 'Write a 30-second vertical video for [product], for [customer]. The brief says: [*brand brief]. My honest experience with it: [*your notes on using it]. Use this timing: hook 0-3 seconds, problem 3-10, product in use 10-22, proof 22-27, one clear next step 27-30. Give me three hooks, a word-for-word script of 65-80 words, a shot list and on-screen captions. Do not invent results or say I used something I have not. Remind me where the paid disclosure goes.'},
+        {h: 'Film it', do: ['Film vertically, facing a window, with clear sound.', 'Keep to one idea and very few words.', 'Use one caption per step.', 'Show a close-up of the screen for each action, as the reel does.']},
+        {h: 'Stay honest', do: ['Do not invent results or claim to have used something you have not.', 'Disclose paid posts clearly, in the video or at the start of the caption.', 'Turn on the platform\'s paid-partnership setting.', 'Follow the brief on whether AI voices, avatars or images are allowed.']}
+      ]},
+    {id: 'paid', group: 'Deliver and get paid', title: 'Follow up and get paid', colour: 2, art: [['cal', 145, 150, 1.2], ['coin', 320, 175, 1.15]],
+      intro: 'Keep the agreed terms, video links and screenshots of view counts.',
+      blocks: [
+        {do: ['Follow up once after about 5 working days.', 'Save the agreed terms, the video link and a screenshot of the view count for every job.', 'After 20 applications, review what is happening.', 'Keep income records for tax.']},
+        {title: 'Set up my tracker', prompt: 'Make me a spreadsheet to track UGC work. Columns: brand, date applied, status, reply date, due date, date posted, views, amount owed, amount paid, next action and next action date. Add a drop-down for status: Applied, Replied, Agreed, Filming, Posted, Paid, Declined. Total the amount owed and the amount paid. Highlight any payment that is late.'},
+        {title: 'Follow up on an application', kind: 'message', prompt: 'Hi [brand] team, I applied for your [campaign name] campaign on [date applied]. I would still love to make it. My idea opens with: "[opening line]" Is the campaign still open?'},
+        {title: 'Chase a late payment', prompt: 'Write a short, polite message to [brand] about a late payment. We agreed: [*agreed terms]. I posted on [date posted]: [video link]. [Amount owed] was due on [payment due date]. Quote the agreed terms and date, ask when it will be paid, and keep it friendly. Show it to me; do not send it.'},
+        {h: 'After 20 applications', table: [['You see', 'Change this'], ['No replies', 'The samples or the opening line'], ['Replies without deals', 'The pitch or the price']]}
+      ]}
+  ],
+  tools: h => ({
+    rate: h.calc('rate', 'What does it really pay per hour?', 'Count guaranteed pay only. View bonuses are zero until you earn them. The starting numbers are an example.', [['pay', 'Guaranteed pay per video ($)', 40], ['script', 'Script (hours)', .5], ['film', 'Film (hours)', 1], ['edit', 'Edit (hours)', 1.5], ['rev', 'Revise and post (hours)', .5], ['min', 'Lowest rate you accept ($ an hour)', 15]],
+      v => { const n = v.script + v.film + v.edit + v.rev, r = n ? v.pay / n : 0; return n ? `<strong>${h.money(r)} an hour</strong>${v.pay ? (r >= v.min ? 'This meets your lowest rate. Check the terms next.' : `Below your lowest rate. At ${n} hours, ask for at least ${h.money(n * v.min)}, or skip it.`) : 'Nothing is guaranteed. You could work for free.'}` : 'Add the hours to see the rate.'; }),
+    timer: {
+      html: `<h2>Practise against the clock</h2><label class="field">Your script<textarea id="script" rows="5"></textarea></label><p id="words" aria-live="polite"></p><div class="line">${[['0-3 s', 'Hook', 'Name the problem or show the surprising result'], ['3-10 s', 'Problem', 'A situation the viewer recognises'], ['10-22 s', 'Product', 'Show it being used; one main benefit'], ['22-27 s', 'Proof', 'A real reaction or visible result'], ['27-30 s', 'Action', 'One clear next step']].map(([a, b, c]) => `<div class="seg" data-say data-text="${b}, ${a.replace(' s', ' seconds')}. ${c}."><span>${a}</span><span><b>${b}.</b> ${c}</span></div>`).join('')}</div><div class="row"><button class="main" id="run">Start 30 seconds</button><span class="out" id="clock"></span></div>`,
+      init(t) {
+        const st = h.S().tool.timer ||= {}, box = h.$('#script'), segs = h.$$('.seg', t), ends = [3, 10, 22, 27, 30];
+        const eg = 'My sink drain blocked again, on a Sunday. I had guests coming in an hour and no time to call anyone. So I tried this little drain brush. You push it down, twist it, and pull. Look at everything that came out. I am not even going to describe the smell. Water runs straight through now, see? If your drain is slow, check the link and measure your pipe before you order.';
+        const count = () => { const n = (box.value.match(/\S+/g) || []).length; h.$('#words').textContent = `${n} words. ${n < 65 ? 'Short of the 65-80 target, so you have room to breathe or add a detail.' : n > 80 ? 'Over the 65-80 target. Cut some before you film.' : 'Right for 30 seconds.'}${box.value == eg ? ' This is a sample script; replace it with yours.' : ''}`; };
+        box.value = st.text ?? eg; box.oninput = () => { st.text = box.value; h.save(); count(); }; count();
+        let id, t0;
+        const end = msg => { clearInterval(id); id = 0; segs.forEach(s => s.classList.remove('on')); h.$('#run').textContent = 'Start 30 seconds'; h.$('#clock').textContent = msg; };
+        h.$('#run').onclick = () => {
+          if (id) return end('');
+          t0 = performance.now(); h.$('#run').textContent = 'Stop';
+          const tick = () => { if (!t.isConnected) return clearInterval(id); const s = (performance.now() - t0) / 1000; if (s >= 30) return end('Time. Did you finish?'); const k = ends.findIndex(e => s < e); segs.forEach((e, i) => e.classList.toggle('on', i == k)); h.$('#clock').textContent = `${Math.floor(s)} s`; };
+          id = setInterval(tick, 100); tick();
+        };
+      }
+    }
+  })
+};
+
+</script>
+<script>
+// Shared engine. APP (title, key, steps, groups, paths) is defined just before this script.
+{
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* ---------- Pictures: small objects placed on a coloured ground ---------- */
+const lines = (x, y, w, n, c) => Array.from({length: n}, (_, i) => `<rect x="${x}" y="${y + i * 13}" width="${i == n - 1 ? w * .6 : w}" height="6" rx="3" fill="${c}"/>`).join('');
+const OBJ = {
+  phone: `<rect x="-42" y="-80" width="84" height="160" rx="15" fill="#1c1230"/><rect x="-35" y="-71" width="70" height="142" rx="8" fill="#fff"/><rect x="-28" y="-63" width="26" height="42" rx="5" fill="#ff8a5c"/><rect x="2" y="-63" width="26" height="26" rx="5" fill="#ffd257"/><rect x="2" y="-32" width="26" height="46" rx="5" fill="#53c7b0"/><rect x="-28" y="-16" width="26" height="30" rx="5" fill="#a98bff"/><rect x="-28" y="20" width="56" height="42" rx="5" fill="#e8e2f5"/>`,
+  laptop: `<rect x="-86" y="-60" width="172" height="110" rx="10" fill="#1c1230"/><rect x="-78" y="-52" width="156" height="94" rx="4" fill="#fff"/><rect x="-78" y="-52" width="156" height="17" fill="#d9ccff"/><rect x="-68" y="-25" width="62" height="56" rx="4" fill="#ffd257"/>${lines(4, -22, 62, 3, '#c9c0da')}<rect x="4" y="18" width="42" height="14" rx="7" fill="#ff5c7c"/><path d="M-106 50h212l-12 15h-188z" fill="#cfc6e2"/>`,
+  pin: `<rect x="-45" y="-68" width="90" height="136" rx="13" fill="#fff"/><path d="M-37-60h74v80h-74z" fill="#8fd6ff"/><circle cx="17" cy="-40" r="10" fill="#ffd257"/><path d="M-37 20v-22l24-24 20 22 13-12 17 17v19z" fill="#2f8f6a"/>${lines(-37, 31, 74, 2, '#1c1230')}`,
+  map: `<path d="M-90-48l58-16 62 18 60-18v104l-60 18-62-18-58 16z" fill="#fff"/><path d="M-32-64l62 18v104l-62-18z" fill="#e6f3df"/><path d="M-90 8c50-22 70 22 180-10" stroke="#ffd257" stroke-width="11" fill="none"/><path d="M0 24c-32-36-34-50-34-64a34 34 0 0168 0c0 14-2 28-34 64z" fill="#e8364f"/><circle cy="-40" r="13" fill="#fff"/>`,
+  calc: `<rect x="-50" y="-72" width="100" height="144" rx="13" fill="#1c1230"/><rect x="-39" y="-60" width="78" height="32" rx="6" fill="#c9f2df"/><text x="32" y="-36" text-anchor="end" font="" font-size="23" font-weight="700" fill="#1c1230" font-family="Outfit,sans-serif">$145</text>${[0,1,2,3].flatMap(r => [0,1,2].map(c => `<rect x="${-39 + c * 28}" y="${-18 + r * 21}" width="22" height="15" rx="4" fill="${c == 2 ? '#ff8a5c' : '#fff'}"/>`)).join('')}`,
+  mail: `<rect x="-76" y="-48" width="152" height="98" rx="9" fill="#fff"/><path d="M-76 42l58-48h36l58 48v0a9 9 0 01-9 8h-134a9 9 0 01-9-8z" fill="#ece5f8"/><path d="M-73-44L0 14l73-58z" fill="#d9ccff"/><circle cx="68" cy="-46" r="16" fill="#e8364f"/><text x="68" y="-39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Outfit,sans-serif">1</text>`,
+  doc: `<path d="M-52-72h74l30 30v114h-104z" fill="#fff"/><path d="M22-72v30h30z" fill="#cfc6e2"/>${lines(-38, -34, 74, 5, '#c9c0da')}<path d="M-34 50c10-18 14-14 14-4s10-12 18-4 12 2 20-4" fill="none" stroke="#5a24c0" stroke-width="4" stroke-linecap="round"/>`,
+  coin: `<ellipse cy="38" rx="42" ry="14" fill="#c98a14"/><path d="M-42 20h84v18h-84z" fill="#c98a14"/><ellipse cy="20" rx="42" ry="14" fill="#ffd257"/><path d="M-42 0h84v14a42 14 0 01-84 0z" fill="#dfa224"/><ellipse rx="42" ry="14" fill="#ffd257"/><circle cx="8" cy="-46" r="31" fill="#ffd257"/><circle cx="8" cy="-46" r="24" fill="#f5bb38"/><text x="8" y="-35" text-anchor="middle" font-size="32" font-weight="700" fill="#7a5000" font-family="Outfit,sans-serif">$</text>`,
+  cal: `<rect x="-60" y="-56" width="120" height="118" rx="12" fill="#fff"/><path d="M-60-24v-20a12 12 0 0112-12h96a12 12 0 0112 12v20z" fill="#e8364f"/><path d="M-32-66v20M32-66v20" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/>${[0,1,2].flatMap(r => [0,1,2,3].map(c => `<rect x="${-46 + c * 25}" y="${-12 + r * 23}" width="17" height="15" rx="4" fill="${r * 4 + c < 6 ? '#53c7b0' : '#e8e2f5'}"/>`)).join('')}`,
+  shirt: `<path d="M-32-60l-46 26 17 36 17-9v69h88v-69l17 9 17-36-46-26c-14 18-50 18-64 0z" fill="#fff"/><path d="M12 62h32v-69l17 9 17-36-46-26c-4 6-10 10-16 12z" fill="#e4dcf3"/><circle cy="6" r="19" fill="#ff8a5c"/><path d="M-19 10q9-10 19 0t19 0a19 19 0 01-38 0z" fill="#2b7fd6"/>`,
+  shield: `<path d="M0-74l60 20c4 62-16 104-60 128-44-24-64-66-60-128z" fill="#fff"/><path d="M0-74l60 20c4 62-16 104-60 128z" fill="#d9ccff"/><path d="M-26 0l19 20 34-40" fill="none" stroke="#2f8f6a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
+  lens: `<path d="M26 26l42 42" stroke="#1c1230" stroke-width="19" stroke-linecap="round"/><circle r="46" cx="-8" cy="-8" fill="#1c1230"/><circle r="35" cx="-8" cy="-8" fill="#c8ecff"/><path d="M-34-8a26 26 0 0126-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+  chat: `<path d="M-78-54h110a14 14 0 0114 14v46a14 14 0 01-14 14h-78l-24 22v-22h-8a14 14 0 01-14-14v-46a14 14 0 0114-14z" fill="#fff"/>${lines(-66, -36, 88, 3, '#c9c0da')}<path d="M0 34h72a13 13 0 0113 13v18a13 13 0 01-13 13h2v14l-18-14h-56a13 13 0 01-13-13v-18a13 13 0 0113-13z" fill="#1c1230"/><path d="M8 57h52" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  shop: `<path d="M-80-14h160v84h-160z" fill="#fff"/><path d="M-66 6h70v40h-70z" fill="#8fd6ff"/><path d="M-66 46l34-40h20l-34 40z" fill="#c8ecff"/><path d="M20 6h42v64h-42z" fill="#1c1230"/><circle cx="54" cy="40" r="3" fill="#ffd257"/>${[0,1,2,3,4].map(i => `<path d="M${-88 + i * 35.2}-54h35.2v36a17.6 14 0 01-35.2 0z" fill="${i % 2 ? '#fff' : '#e8364f'}"/>`).join('')}<path d="M-88-68h176v15h-176z" fill="#1c1230"/>`,
+  box: `<path d="M-66-26L0-54l66 28v66L0 72l-66-32z" fill="#d99a5b"/><path d="M0 4l66-30v66L0 72z" fill="#b97a3e"/><path d="M-66-26L0-54l66 28L0 4z" fill="#eebd86"/><path d="M-36-39L30-11v22l12-5v-22l-66-29z" fill="#fff"/>`,
+  chart: `<rect x="-76" y="-62" width="152" height="124" rx="12" fill="#fff"/>${[26,40,34,62,84].map((h, i) => `<rect x="${-62 + i * 26}" y="${48 - h}" width="18" height="${h}" rx="4" fill="${i == 4 ? '#e8364f' : '#a98bff'}"/>`).join('')}`,
+  camera: `<path d="M0 34l-34 62M0 34l34 62M0 34v62" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/><rect x="-28" y="-72" width="56" height="106" rx="10" fill="#1c1230"/><rect x="-22" y="-63" width="44" height="86" rx="5" fill="#ffd9c7"/><circle cy="-30" r="13" fill="#7a4326"/><path d="M-22 23v-9c4-26 40-26 44 0v9z" fill="#53c7b0"/><circle cx="14" cy="-55" r="4" fill="#e8364f"/>`,
+  person: `<path d="M-50 78c0-62 20-78 50-78s50 16 50 78z" fill="#ffd257"/><path d="M0 0c30 0 50 16 50 78H18z" fill="#eeb52f"/><path d="M-12-14h24v20a12 9 0 01-24 0z" fill="#6f3d22"/><circle cy="-36" r="29" fill="#8a4f2e"/><path d="M-31-34c-6-44 68-46 62 0-8-16-44-20-62 0z" fill="#1c1230"/><circle cy="-73" r="14" fill="#1c1230"/><path d="M-9-24q9 9 18 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  light: `<path d="M0 40v56M0 96l-28 10M0 96l28 10" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/><circle r="44" fill="none" stroke="#fff" stroke-width="15"/><circle r="44" fill="none" stroke="#ffe9a8" stroke-width="5"/>`,
+  crate: `<path d="M-60-20h120l-12 70h-96z" fill="#d99a5b"/><path d="M-60-20h120l-3 16H-57z" fill="#b97a3e"/><rect x="-38" y="-62" width="34" height="42" rx="4" fill="#e8364f"/><rect x="-30" y="-54" width="18" height="18" rx="9" fill="#fff"/><path d="M6-20v-30a14 14 0 0128 0v30z" fill="#2b7fd6"/>`,
+  rocket: `<path d="M-19 44l19 44 19-44z" fill="#ff8a5c"/><path d="M-26 20l-24 36h100l-24-36z" fill="#e8364f"/><path d="M0-84c42 40 34 90 24 130h-48c-10-40-18-90 24-130z" fill="#fff"/><path d="M0-84c42 40 34 90 24 130h-24z" fill="#ddd3ef"/><circle cy="-22" r="14" fill="#2b7fd6"/>`
+};
+const scene = s => {
+  const [bg, shape, ground] = APP.colours[s.colour];
+  return `<svg viewBox="0 0 440 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 0h440v300H0z" fill="${bg}"/><circle cx="250" cy="150" r="138" fill="${shape}"/><path d="M0 300C70 232 250 214 440 238V300z" fill="${ground}"/>${s.art.map(([n, x, y, k = 1, r = 0]) => `<ellipse cx="${x}" cy="${y + 84 * k}" rx="${66 * k}" ry="${9 * k}" fill="#0002"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${OBJ[n]}</g>`).join('')}</svg>`;
+};
+
+/* ---------- Saved choices (this browser only) ---------- */
+let S = {path: 'all', done: {}, tick: {}, blank: {}, tool: {}, rate: 1, voice: ''};
+const save = () => { try { localStorage.setItem(APP.key, JSON.stringify(S)); } catch {} };
+const load = d => {
+  let saved = d;
+  if (!saved) try { saved = JSON.parse(localStorage.getItem(APP.key)); } catch {}
+  if (saved) S = {...S, ...saved};
+};
+const visible = () => APP.steps.filter(s => S.path == 'all' || !s.paths || s.paths.includes(S.path));
+let toastTimer;
+const toast = t => { $('#toast').textContent = t; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hidden = true, 3500); };
+
+/* ---------- Prompts with blanks: [label], [label=default], [*long answer] ---------- */
+const parse = t => [...t.matchAll(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g)].map(m => ({long: !!m[1], label: m[2], def: m[3] || ''}));
+const val = f => (S.blank[f.label] ?? f.def).trim();
+const plain = t => t.replace(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g, (_, l, label, def = '') => val({label, def}) || `[${label}]`);
+const PROMPTS = {};
+APP.steps.forEach(s => s.blocks.forEach((b, i) => { if (b.prompt) PROMPTS[b.id = `${s.id}-p${i}`] = b; }));
+const promptText = p => p.prompt.split(/(?<=[.?!:])\s+(?=[A-Z\[\d])/).map(q => `<span class="s">${esc(q).replace(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g, (_, l, label, def = '') => {
+  const raw = label.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)), v = val({label: raw, def});
+  return v ? `<b>${esc(v)}</b>` : `<b class="empty">${label}</b>`;
+})}</span>`).join(' ');
+const status = p => {
+  const left = new Set(parse(p.prompt).filter(f => !val(f)).map(f => f.label)).size, words = plain(p.prompt).split(/\s+/).length;
+  return (left ? `${left} blank${left > 1 ? 's' : ''} to fill` : 'Ready to use') + (p.max ? `, ${words} of ${p.max} words` : '');
+};
+const promptCard = p => {
+  const seen = new Set(), fs = parse(p.prompt).filter(f => !seen.has(f.label) && seen.add(f.label));
+  return `<article class="prompt" data-p="${p.id}"><header><h3 data-say>${p.title}</h3><span class="st">${status(p)}</span></header>
+  ${p.own ? `<p style="padding:12px 18px 0"><span class="tag">Added</span>${APP.ownNote}</p>` : ''}
+  ${fs.length ? `<div class="fields">${fs.map((f, i) => `<label class="field${f.long ? ' wide' : ''}">${esc(f.label[0].toUpperCase() + f.label.slice(1))}${f.long ? `<textarea id="${p.id}-${i}" data-b="${esc(f.label)}">${esc(S.blank[f.label] ?? f.def)}</textarea>` : `<input id="${p.id}-${i}" data-b="${esc(f.label)}" value="${esc(S.blank[f.label] ?? f.def)}" autocomplete="off">`}</label>`).join('')}</div>` : ''}
+  <p class="text">${promptText(p)}</p>
+  <div class="row"><button class="main" data-act="read">Read aloud</button><button data-act="copy">Copy ${p.kind || 'prompt'}</button>${fs.length ? '<button data-act="clear">Clear blanks</button>' : ''}</div></article>`;
+};
+
+/* ---------- Blocks ---------- */
+const added = t => t.startsWith('+ ') ? `<span class="tag">Added</span>${t.slice(2)}` : t;
+const block = (b, s, i) => {
+  const head = b.h ? `<h2 data-say>${b.h}</h2>` : '';
+  if (b.prompt) return promptCard(b);
+  if (b.p) return `<section>${head}<p data-say>${added(b.p)}</p></section>`;
+  if (b.do) return `<section>${head || '<h2 data-say>Do this</h2>'}<ul class="do">${b.do.map((t, j) => `<li><label><input type="checkbox" id="${s.id}-${i}-${j}" ${S.tick[`${s.id}-${i}-${j}`] ? 'checked' : ''}><span data-say>${added(t)}</span></label></li>`).join('')}</ul></section>`;
+  if (b.notes) return `<section>${head || '<h2 data-say>Good to know</h2>'}<ul class="notes">${b.notes.map(t => `<li data-say>${added(t)}</li>`).join('')}</ul></section>`;
+  if (b.table) return `<section>${head}<div class="scroll"><table class="stack"><thead><tr>${b.table[0].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr data-say data-text="${esc(r.map((c, j) => j ? `${b.table[0][j]}: ${c}` : c).join('. '))}">${r.map((c, j) => `<td data-l="${b.table[0][j]}"><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  if (b.tool) return `<section class="tool" data-tool="${b.tool}">${TOOLS[b.tool].html}</section>`;
+  return '';
+};
+
+/* ---------- Reading aloud ---------- */
+const R = {list: [], i: 0, run: 0, on: false, utter: null};
+const synth = window.speechSynthesis;
+const speakable = t => t.replace(/(\d)\s?-\s?(\$?\d)/g, '$1 to $2').replace(/\+(\d+)%/g, 'up $1 percent').replace(/ x (?=\d)/g, ' by ').replace(/#ad\b/g, 'hashtag ad').replace(/\s+/g, ' ').trim();
+const sayText = el => {
+  if (el.dataset.text) return speakable(el.dataset.text);
+  const c = el.cloneNode(true);
+  $$('.empty', c).forEach(b => b.textContent = `blank: ${b.textContent}`);
+  $$('.tag', c).forEach(b => b.textContent = 'Added. ');
+  return speakable(c.textContent);
+};
+const pieces = el => { // long passages are cut into sentences, since some browsers stop after 15 seconds
+  const t = sayText(el), out = [];
+  for (const q of t.split(/(?<=[.?!])\s+/)) { if (out.length && (out.at(-1) + q).length < 170) out[out.length - 1] += ' ' + q; else out.push(q); }
+  return out.filter(Boolean).map(text => ({text, el}));
+};
+const voices = () => {
+  const vs = synth ? synth.getVoices() : [], en = vs.filter(v => /^en/i.test(v.lang)), list = en.length ? en : vs;
+  $('#voice').innerHTML = `<option value="">Default voice</option>` + list.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name.replace(/^(Microsoft|Google) /, ''))}</option>`).join('');
+  $('#voice').value = S.voice; if ($('#voice').selectedIndex < 0) $('#voice').value = '';
+};
+const mark = el => { $$('.now').forEach(n => n.classList.remove('now')); if (el) { el.classList.add('now'); const r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 110) el.scrollIntoView({block: 'center', behavior: 'smooth'}); } };
+const showPlayer = () => { $('#player').hidden = false; $('#pause').textContent = R.on ? 'Pause' : 'Resume'; $('#saying').textContent = R.list[R.i]?.text || ''; };
+const stop = () => { R.run++; R.on = false; synth?.cancel(); mark(); $('#player').hidden = true; };
+const pause = () => { R.run++; R.on = false; synth.cancel(); showPlayer(); };
+const play = () => {
+  const run = ++R.run, item = R.list[R.i];
+  synth.cancel();
+  if (!item) return stop();
+  R.on = true; mark(item.el); showPlayer();
+  const u = R.utter = new SpeechSynthesisUtterance(item.text);
+  const v = synth.getVoices().find(v => v.voiceURI == S.voice);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+  u.rate = +S.rate;
+  let started = false;
+  u.onstart = () => started = true;
+  u.onend = () => { if (run == R.run) { R.i++; play(); } };
+  u.onerror = e => { if (run == R.run) { pause(); toast('Reading stopped. Press Resume, or try another voice.'); } };
+  setTimeout(() => { if (run == R.run) synth.speak(u); }, 40);
+  setTimeout(() => { if (run == R.run && !started && !synth.speaking) { stop(); toast('No voice is available here. Open this page in Chrome, Edge or Safari to hear it.'); } }, 5000);
+};
+const read = els => {
+  if (!synth || !window.SpeechSynthesisUtterance) return toast('This browser cannot read aloud. Open this page in Chrome, Edge or Safari to hear it.');
+  R.list = els.flatMap(pieces); R.i = 0; play();
+};
+
+/* ---------- Views ---------- */
+let cur;
+const nav = () => {
+  const vs = visible();
+  $('nav').innerHTML = APP.groups.map(g => {
+    const ss = vs.filter(s => s.group == g);
+    return ss.length ? `<h2>${g}</h2>` + ss.map(s => `<a href="#${s.id}" class="${S.done[s.id] ? 'done' : ''}" ${cur == s.id ? 'aria-current="page"' : ''}><i></i><span>${s.title}${S.done[s.id] ? '<span style="position:absolute;clip-path:inset(50%)"> (done)</span>' : ''}</span></a>`).join('') : '';
+  }).join('') + `<h2>Library</h2><a href="#all-prompts" ${cur == 'all-prompts' ? 'aria-current="page"' : ''}><span>All ${Object.keys(PROMPTS).length} prompts</span></a>`;
+  $('#count').textContent = `${vs.filter(s => S.done[s.id]).length} of ${vs.length} steps done`;
+};
+const show = () => {
+  stop();
+  document.documentElement.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
+  const id = location.hash.slice(1), vs = visible();
+  if (id == 'all-prompts') {
+    cur = id;
+    $('main').innerHTML = `<div class="body"><h1>All prompts</h1><p>Fill the blanks once and they carry over to every prompt that uses the same detail.</p><label class="field">Search prompts<input id="find" type="search" autocomplete="off"></label>${Object.values(PROMPTS).map(promptCard).join('')}<p id="none" hidden>No prompt matches that search.</p></div>`;
+    $('#find').oninput = e => { const q = e.target.value.toLowerCase(); let n = 0; $$('.prompt').forEach(c => { const hit = c.textContent.toLowerCase().includes(q); c.hidden = !hit; n += hit; }); $('#none').hidden = n > 0; };
+  } else {
+    const s = APP.steps.find(s => s.id == id) || vs.find(s => !S.done[s.id]) || vs[0], i = vs.indexOf(s);
+    cur = s.id;
+    const [bg, , , ink] = APP.colours[s.colour];
+    $('main').innerHTML = `<div class="scene" style="background:${bg};color:${ink}"><div><h1 data-say>${s.title}</h1><p data-say>${s.intro}</p><button id="readstep">Read this step aloud</button></div>${scene(s)}</div>
+    <div class="body">${s.blocks.map((b, j) => block(b, s, j)).join('')}
+    <div class="row end">${i > 0 ? `<button data-go="${vs[i - 1].id}">Back</button>` : '<span></span>'}<button class="main" id="next">${i < vs.length - 1 ? `Done, next: ${vs[i + 1].title}` : S.done[s.id] ? 'Finished' : 'Finish'}</button></div>
+    <p class="src">${APP.source}</p></div>`;
+    $('#readstep').onclick = () => read($$('main [data-say], main .text .s'));
+    $('#next').onclick = () => { S.done[s.id] = 1; save(); if (i < vs.length - 1) go(vs[i + 1].id); else { nav(); $('#next').textContent = 'Finished'; toast('All steps done. Your ticks and answers are saved in this browser.'); } };
+    $$('[data-tool]').forEach(t => TOOLS[t.dataset.tool].init?.(t));
+  }
+  nav(); scrollTo({top: 0, behavior: 'instant'});
+};
+const go = id => { if (location.hash == '#' + id) show(); else location.hash = id; };
+const setPath = p => { S.path = p; save(); nav(); };
+
+/* ---------- Small calculators: number fields in, one answer out ---------- */
+const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const calc = (id, title, intro, fields, out) => ({
+  html: `<h2>${title}</h2><p>${intro}</p><div class="fields">${fields.map(([k, l, d, step = 'any']) => `<label class="field">${l}<input type="number" inputmode="decimal" min="0" step="${step}" id="${id}-${k}" data-k="${k}" data-d="${d}"></label>`).join('')}</div><p class="out" aria-live="polite"></p>`,
+  init(t) {
+    const st = S.tool[id] ||= {}, up = () => { const v = {}; $$('input', t).forEach(e => v[e.dataset.k] = Math.max(0, +e.value || 0)); $('.out', t).innerHTML = out(v); };
+    $$('input', t).forEach(e => { e.value = st[e.dataset.k] ?? e.dataset.d; e.oninput = () => { st[e.dataset.k] = e.value; save(); up(); }; });
+    up();
+  }
+});
+const pick = (id, name, legend, opts, type = 'radio') => `<fieldset class="pick"><legend>${legend}</legend><div>${opts.map(([v, l]) => `<label><input type="${type}" name="${name}" id="${id}-${name}-${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`;
+const picks = (id, t, up) => { // remembers radio and checkbox answers
+  const st = S.tool[id] ||= {};
+  $$('input[type=radio],input[type=checkbox]', t).forEach(e => { if (st[e.id] !== undefined) e.checked = st[e.id]; e.onchange = () => { $$('input[type=radio],input[type=checkbox]', t).forEach(x => st[x.id] = x.checked); save(); up(); }; });
+  up();
+};
+const TOOLS = APP.tools({calc, pick, picks, money, $, $$, S: () => S, save, setPath, go, toast, visible, steps: APP.steps});
+
+/* ---------- Events ---------- */
+document.addEventListener('input', e => {
+  const b = e.target.dataset.b; if (b === undefined) return;
+  S.blank[b] = e.target.value; save();
+  if (R.list.length && !$('#player').hidden) stop();
+  $$('[data-b]').forEach(x => { if (x != e.target && x.dataset.b == b) x.value = e.target.value; });
+  $$('.prompt').forEach(c => { const p = PROMPTS[c.dataset.p]; $('.text', c).innerHTML = promptText(p); $('.st', c).textContent = status(p); });
+});
+document.addEventListener('change', e => { if (e.target.closest('.do')) { S.tick[e.target.id] = e.target.checked; save(); } });
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  if (e.target.closest('nav a')) { document.documentElement.classList.remove('open'); }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const c = a.closest('.prompt'), p = PROMPTS[c.dataset.p];
+  if (a.dataset.act == 'read') read($$('.text .s', c));
+  if (a.dataset.act == 'clear') { parse(p.prompt).forEach(f => delete S.blank[f.label]); save(); stop(); $$('.prompt').forEach(k => k.outerHTML = promptCard(PROMPTS[k.dataset.p])); }
+  if (a.dataset.act == 'copy') {
+    const left = status(p);
+    try { await navigator.clipboard.writeText(plain(p.prompt)); toast('Copied. ' + left + '.'); }
+    catch { const r = document.createRange(); r.selectNodeContents($('.text', c)); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Copying is blocked here. The text is selected, so press Copy on your device.'); }
+  }
+});
+$('#menu').onclick = () => { const o = document.documentElement.classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
+$('#pause').onclick = () => R.on ? pause() : play();
+$('#prev').onclick = () => { R.i = Math.max(0, R.i - 1); play(); };
+$('#skip').onclick = () => { R.i++; play(); };
+$('#stop').onclick = stop;
+$('#rate').onchange = e => { S.rate = e.target.value; save(); if (R.on) play(); };
+$('#voice').onchange = e => { S.voice = e.target.value; save(); if (R.on) play(); };
+addEventListener('hashchange', show);
+addEventListener('pagehide', () => synth?.cancel());
+const start = d => { load(d); $('#rate').value = S.rate; voices(); synth?.addEventListener?.('voiceschanged', voices); show(); };
+window.claude?.hot?.snapshot?.(() => S);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script></body></html>

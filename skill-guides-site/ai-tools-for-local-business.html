@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI tools for local business</title>
+<meta name="claude:search" content="A step-by-step guide app for selling AI-built tools and websites to local businesses, from picking a niche to getting paid. Each step has a picture, a checklist and fill-in prompts that can be copied or read aloud, with a working sample quote calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#1556d6;--link:light-dark(#1148b5,#8db4ff);--tint:light-dark(#e8f0ff,#182848);--mark:#ffe08a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130f1c);--ink:light-dark(#1c1230,#f0ebfa);--soft:light-dark(#5a5168,#b8afc9);--card:light-dark(#fff,#1d172a);--line:light-dark(#ded8ea,#3a3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3,.logo{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:24px}h3{font-size:19px}
+p{margin:0;max-width:68ch}a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.main{background:var(--c);border-color:var(--c);color:#fff}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 16px;padding:10px 16px}
+.logo{font-size:18px;font-weight:700;margin-right:auto}
+#count{font-size:14px;color:var(--soft);white-space:nowrap}
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto}
+nav h2{font-size:15px;margin:18px 10px 6px;color:var(--soft)}nav h2:first-child{margin-top:0}
+nav a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.25;font-size:15px}
+nav a:hover{background:var(--tint)}nav a[aria-current]{background:var(--c);color:#fff;font-weight:600}
+nav i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;opacity:.45}
+nav a.done i{opacity:1;background:linear-gradient(currentColor,currentColor) center/8px 8px no-repeat}
+#menu{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:300px;overflow:hidden}
+.scene>div{padding:clamp(24px,4vw,48px);display:grid;gap:14px;align-content:center;justify-items:start}
+.scene svg{width:100%;height:100%;min-height:230px;display:block}
+.scene p{font-size:17px}.scene button{background:#fff;color:#1c1230;border-color:#fff}
+.body{padding:clamp(22px,3.5vw,44px);display:grid;gap:34px;max-width:980px}
+section{display:grid;gap:14px}
+ul,ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:74ch}
+.do label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:8px 0;cursor:pointer}
+.do input{appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--soft);border-radius:7px;background:var(--card)}
+.do input:checked{background:var(--c);border-color:var(--c);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l4 4 7-8' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E")}
+.do{gap:0}.do li{border-bottom:1px solid var(--line)}.do li:last-child{border:0}
+.do input:checked+span{color:var(--soft)}
+.notes li{padding-left:20px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:0 7px;background:var(--tint);color:var(--link);margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}td:first-child{font-weight:600}
+.prompt{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--card)}
+.prompt>header{position:static;border:0;background:var(--tint);padding:14px 18px;flex-wrap:wrap}
+.prompt>header h3{margin-right:auto}.prompt>header span{font-size:14px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px;padding:16px 18px 0}
+.field{display:grid;gap:4px;align-content:start;font-size:14px;font-weight:600}
+.field input,.field select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 11px;font-size:16px;font-weight:400}
+textarea{resize:vertical;min-height:92px}.wide{grid-column:1/-1}
+.text{padding:18px;font-size:18px;line-height:1.6;white-space:pre-wrap;max-width:none;overflow-wrap:anywhere}
+.text b{font-weight:600;background:var(--tint);color:var(--link);border-radius:4px;padding:1px 4px}.text b.empty{background:none;outline:1.5px dashed var(--link);outline-offset:-1px}
+.now{background:var(--mark);color:#1c1230;border-radius:4px;box-shadow:0 0 0 4px var(--mark)}.now *{color:#1c1230!important;background:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.prompt>.row{padding:0 18px 18px}
+.tool{background:var(--tint);border-radius:16px;padding:clamp(16px,3vw,26px);gap:16px}
+.tool .fields{padding:0}.out{font-size:17px}.out strong{display:block;font:700 34px/1.1 Outfit,sans-serif;color:var(--link)}
+.pick{border:0;padding:0;margin:0}.pick legend{font-weight:600;padding:0;margin-bottom:8px}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:block;padding:10px 15px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);line-height:22px}
+.pick input:checked+span{background:var(--c);border-color:var(--c);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.line{display:grid;gap:8px}.seg{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 12px;border-radius:9px;background:var(--card);border:1.5px solid transparent}.seg.on{border-color:var(--c);background:var(--c);color:#fff}
+.end{border-top:1px solid var(--line);padding-top:24px;justify-content:space-between}
+.src{font-size:14px;color:var(--soft)}
+#player{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(680px,calc(100% - 24px));background:#1c1230;color:#fff;border-radius:16px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 8px 30px #0006}
+#player button,#player select{background:#34264f;border:1px solid #57457c;color:#fff;min-height:44px;border-radius:10px;padding:6px 12px}
+#player p{flex:1 1 150px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}
+#voice{max-width:150px}
+#toast{position:fixed;z-index:10;left:50%;top:76px;transform:translateX(-50%);background:#1c1230;color:#fff;padding:12px 18px;border-radius:10px;max-width:calc(100% - 32px);width:max-content}
+@media(max-width:860px){.shell{display:block}#menu{display:block}nav{display:none;position:fixed;inset:65px 0 0;height:auto;z-index:8;background:var(--bg);border:0;padding-bottom:100px}.open nav{display:block}.open{overflow:hidden}}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr)}.scene>div{padding:24px 16px 6px}.scene svg{height:230px}.body{padding:24px 16px}#count{display:none}.prompt .row button{flex:1 1 auto}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em 1fr;gap:10px}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(min-width:601px){#player{width:min(760px,calc(100% - 24px));flex-wrap:nowrap}}
+@media(max-width:600px){#player p{display:none}#player button{flex:1 1 20%;padding:6px 4px}#player select{flex:1 1 40%;max-width:none}}
+</style></head><body>
+<header><div class="logo">AI tools for local business</div><span id="count"></span><button id="menu" aria-expanded="false">Steps</button></header>
+<div class="shell"><nav aria-label="Steps"></nav><main></main></div>
+<div id="player" role="region" aria-label="Reading aloud" hidden><p id="saying"></p><button id="prev" aria-label="Previous sentence">Back</button><button id="pause">Pause</button><button id="skip" aria-label="Next sentence">Skip</button><button id="stop">Stop</button><select id="rate" aria-label="Reading speed"><option value="0.8">Slow</option><option value="1">Normal</option><option value="1.25">Fast</option><option value="1.5">Faster</option></select><select id="voice" aria-label="Voice"></select></div>
+<div id="toast" role="status" hidden></div>
+<script>
+const APP = {
+  key: 'clarivance-ai-tools-local-business',
+  colours: [['#1556d6','#3e78e8','#0d3c9c','#fff'],['#ffc940','#ffdb80','#e8a812','#10213f'],['#4fbfe8','#86d6f3','#2495c0','#10213f'],['#ff8364','#ffa38b','#de5b3a','#10213f']],
+  ownNote: 'Written for this app from the step above. It is not from the video.',
+  source: `Based on Ron'dre Silk's video <a href="https://youtu.be/TKcvgtsHl1E">Why This Is The Best Time To Start An AI Business</a>. Lines marked Added are not from the video. The results described are one person's.`,
+  groups: ['Prepare', 'Find customers', 'Build and launch', 'Get paid and repeat'],
+  steps: [
+    {id: 'niche', group: 'Prepare', title: 'Pick one niche', colour: 0, art: [['map', 150, 145, 1.2], ['shop', 335, 165, .95]],
+      intro: 'One person, one type of customer, one tool that fixes one problem. Sell the result, such as more booked jobs. Do not sell "AI".',
+      blocks: [
+        {h: 'Know what to expect', p: 'The creator contacted about 200-300 businesses before getting yeses, and saw nothing for about three and a half months. He suggests allowing three to six months or longer.'},
+        {do: ['Search Google Maps for trades nearby: landscaping, lawn care, roofing, HVAC, dental, law.', 'Choose one with plenty of businesses and weak websites.', 'Check that one extra customer would pay for your tool.', '+ If you already serve a niche, start there. Existing leads and examples beat starting cold.']},
+        {title: 'Study 20 local websites', prompt: 'I want to sell [tool] to [type of business] in [area]. Review the websites of 20 of them. For each, note how a customer gets a price today, how they book, and what is missing or slow. Give links, and say what you could not confirm. Then name the most common problem that costs them customers.'}
+      ]},
+    {id: 'problem', group: 'Prepare', title: 'Find a problem they will pay to fix', colour: 1, art: [['lens', 150, 150, 1.25], ['coin', 325, 175, 1.1]],
+      intro: 'Write one line each for the problem, offer, result, price and proof.',
+      blocks: [
+        {h: 'A worked example', table: [['Part', 'What to write'], ['Problem', 'Customers want a price now, but the owner must drive out to quote. The lead goes cold and books whoever answers first.'], ['Offer', 'A calculator on their site gives an instant estimate and sends the booking to the owner.'], ['Result', 'More booked jobs and fewer wasted trips.'], ['Price', 'A one-time build fee, plus optional monthly care. The video mentions about $49 a month. Set the build fee from local prices and hours worked.'], ['Proof', 'A working demo.']]},
+        {h: 'Other common needs', notes: ['No website.', 'An outdated or hard-to-read site.', 'Only a plain contact form.', 'No online booking.', 'Missed calls.']},
+        {title: 'Write my one-sentence offer', own: 1, prompt: 'My niche is [type of business] in [area]. The problem I keep seeing is [the problem]. Write one line each for the problem, the offer, the result, the price and the proof. Then write my offer as one sentence that names the result, not the technology. Do not use the word AI. Do not promise a number I cannot prove.'}
+      ]},
+    {id: 'demo', group: 'Prepare', title: 'Build the demo before selling', colour: 2, art: [['laptop', 165, 160, 1.15], ['calc', 345, 150, 1]],
+      intro: 'Build the tool once for an invented business. It proves the idea works, finds the bugs and gives you something to show.',
+      blocks: [
+        {tool: 'demo'},
+        {title: 'Build a demo like this one', own: 1, prompt: 'Build an instant quote calculator for an invented [type of business] called [invented business name]. Customers can choose several services, size and how often. Use these sample prices: [*sample services and prices]. Show the price updating, then collect name, phone, email and address, and offer a visit booking. Label the page clearly as a demo. Make it work well on phones. Ask me any questions before you build.'},
+        {do: ['Invent a business name that no real company uses.', 'Label the page as a demo.', 'Try it on your phone and fix what breaks.']}
+      ]},
+    {id: 'prospects', group: 'Find customers', title: 'Find your prospects', colour: 3, art: [['map', 155, 145, 1.2], ['lens', 340, 155, 1]],
+      intro: 'Build a checked list from Google Maps, area by area.',
+      blocks: [
+        {do: ['Search the niche in Google Maps, one area at a time.', 'Open each profile and website. A missing website button often means no website, but check for one elsewhere.', 'Record the business, area, website, public contact, one real thing they do well, one clear problem, an evidence link and a status.', 'Mark each one Good fit, Not a fit or Do not contact.']},
+        {title: 'Research my prospects', own: 1, prompt: 'Find [how many prospects=50] [type of business] in [area]. For each, record: business, area, website, public contact, one real thing they do well, one clear problem from this list: [problems to look for=no website, no way to get a price online, no online booking, only a contact form, hard to read on a phone], and a link that proves it. Mark each Good fit or Not a fit. Never invent a contact, a compliment or a problem. Leave anything you cannot confirm empty and tell me what to check.'},
+        {notes: ['Later, you can build a simple lead desk to hold this list, with approve and reject buttons. The creator\'s took about three hours, plus a few days of changes.']}
+      ]},
+    {id: 'outreach', group: 'Find customers', title: 'Send a short, kind message', colour: 0, art: [['mail', 165, 150, 1.25], ['chat', 340, 130, .8]],
+      intro: 'Honest compliment, one problem, free sample, one easy question. Do not talk about yourself.',
+      blocks: [
+        {title: 'The message', kind: 'message', max: 90, prompt: 'Hi [business name] team, your [specific project] photos look great. I noticed [one problem=there is no way to get a price without calling]. I made a quick preview of [free sample=an instant quote page] for you. Can I send it over?'},
+        {title: 'Draft messages for my list', own: 1, prompt: 'Here is my prospect sheet: [*rows marked Good fit]. Draft one message for each, under 90 words, in this order: an honest compliment about something specific, one problem stated kindly, an offer of a free preview, one easy question. Use only facts from the sheet. Do not talk about me. Show me every draft and send nothing until I approve.'},
+        {do: ['Check that the compliment and the problem are true.', 'Offer a simple preview image first. Prepare a fuller plan only if they reply.', 'Send about 10 a day from a new email address. Many more risks the spam folder.', 'Track replies, and change one thing at a time.']},
+        {h: 'Legal basics', notes: ['+ <strong>US:</strong> CAN-SPAM covers business email. Use a truthful sender and subject, identify it as an advert, include a postal address and a way to opt out, and honour opt-outs within 10 business days.', '+ <strong>UK:</strong> Companies can be emailed without consent if the sender is identified and can be asked to stop. Sole traders and some partnerships generally need consent first. Many small trades are sole traders, so check, or call or visit instead, after checking the rules for calls.', '+ Elsewhere, check local rules.', '+ Do not automate LinkedIn messages. It can get an account restricted.', '+ Mark a preview as a concept. Do not publish it as if it were the business\'s real site.']}
+      ]},
+    {id: 'build', group: 'Build and launch', title: 'Build the client\'s tool', colour: 1, art: [['calc', 130, 150, 1.15], ['laptop', 300, 165, 1.05]],
+      intro: 'Collect the facts first. Never guess prices; ask for a price list.',
+      blocks: [
+        {h: 'Collect from the client', do: ['Services and price rules', 'Minimum charge', 'Service area and travel fees', 'Opening hours', 'Photos and logo', 'Booking method, and where leads should go']},
+        {title: 'Build the quote calculator', prompt: 'Build an instant quote calculator for [client business], website [link]. Services and price rules: [*services and price rules]. Customers can choose several services, size and how often. Show the price updating, then collect name, phone, email and address, and offer a visit booking. Match their brand and work well on phones. Ask me any questions before you build.'},
+        {notes: ['Expect to improve the first version: allow several services, make the design less plain, and confirm where bookings go.']}
+      ]},
+    {id: 'test', group: 'Build and launch', title: 'Test before handing over', colour: 2, art: [['phone', 140, 150, 1.15], ['shield', 315, 150, 1.15]],
+      intro: 'A wrong price costs your client money. Check it by hand.',
+      blocks: [
+        {do: ['Work out five quotes by hand and compare.', 'Try the smallest, largest and strangest choices.', 'Submit a real test booking and confirm the owner receives it.', 'Try it on a phone.', '+ Show "Estimate only; final price confirmed after a visit", unless the owner wants fixed prices.', '+ Add a privacy note, and protect the form from spam.', '+ Keep keys and passwords out of the page.']},
+        {title: 'Make my test sheet', own: 1, prompt: 'Here are the price rules for a quote calculator: [*services and price rules]. Write ten test cases, including the smallest, the largest and the strangest choices a customer could make. For each, show the choices, the sums step by step and the correct total. Leave a column for what the calculator shows. Point out any rule that is unclear and ask me about it.'}
+      ]},
+    {id: 'live', group: 'Build and launch', title: 'Put it live', colour: 3, art: [['rocket', 160, 145, 1.2, 10], ['laptop', 325, 165, .95]],
+      intro: 'Upload the folder, share the link, and get the prices approved in writing.',
+      blocks: [
+        {do: ['Ask your AI for a folder ready for Netlify.', 'Drag the folder into Netlify yourself.', 'Give the client the link, or add it to their website.', '+ Agree who owns the hosting, domain and data.', '+ Check the current limits of the free plan.', '+ Ask the owner to approve every price in writing before launch.']},
+        {title: 'Get price approval in writing', own: 1, kind: 'message', prompt: 'Hi [owner name], your quote calculator is ready to go live. These are the prices it uses: [*services and price rules]. Please check every line and reply "approved", or tell me what to change. I will not launch it until I hear from you.'}
+      ]},
+    {id: 'paperwork', group: 'Get paid and repeat', title: 'Sort paperwork and payment', colour: 0, art: [['doc', 145, 150, 1.2], ['coin', 320, 175, 1.1]],
+      intro: 'Have the company, tax number and business bank account ready before taking payment.',
+      blocks: [
+        {notes: ['The creator set up a single-member LLC and uses DocuSign.', '+ US state filing fees run from about $35 to $500. Michigan is $50; Texas is $300. Some states also charge yearly. Outside the US, use the local equivalent. Check the official site.', '+ An LLC does not remove every risk. Ask a local lawyer or accountant about real decisions.']},
+        {title: 'Draft a short agreement', own: 1, prompt: 'Draft a short, plain-English agreement between me and [client business] for [what you are building]. The price is [total price], with [deposit=half] paid up front. Cover what is included, price and payment dates, number of changes, client duties, who owns the work, monthly care and how to cancel, and who is responsible for prices. Mark anything a lawyer in [state or country] should check. This is a draft for review, not legal advice.'},
+        {do: ['+ Read the draft agreement and have it reviewed.', '+ Ask for part of the fee up front, commonly half.', 'Get the agreement signed before you start the client\'s build.']}
+      ]},
+    {id: 'rhythm', group: 'Get paid and repeat', title: 'Keep the weekly rhythm', colour: 1, art: [['cal', 145, 150, 1.2], ['chart', 325, 155, 1.05]],
+      intro: 'Sell the same tool again and again, with small changes.',
+      blocks: [
+        {h: 'Your week', table: [['Day', 'Work'], ['Monday', 'Research 50 prospects and mark the good fits'], ['Tuesday to Friday', 'Send 10 approved messages a day, and answer replies the same day'], ['Friday', 'Review replies, calls and sales; improve one thing']]},
+        {tool: 'progress'},
+        {title: 'Run my Friday review', own: 1, prompt: 'This week I sent [messages sent] messages and got [replies] replies, [calls] calls and [sales] sales. The opening line I used was: [*opening line]. Tell me the one thing to change next week and why. If I have sent 100 in total with no interest, suggest a new opening line or a different problem. If I have sent 300, suggest a new offer or niche. End with my next three actions, and say who does each one.'}
+      ]}
+  ],
+  tools: h => ({
+    demo: {
+      html: `<h2>Try a sample quote calculator</h2><p>This is a demo for an invented lawn care business. The prices are made up.</p>${h.pick('d', 'svc', 'Services', [['mow', 'Mowing'], ['edge', 'Edging'], ['hedge', 'Hedge trim'], ['leaf', 'Leaf clearing']], 'checkbox')}${h.pick('d', 'size', 'Garden size', [['1', 'Small'], ['1.5', 'Medium'], ['2.2', 'Large']])}${h.pick('d', 'often', 'How often', [['1', 'Once'], ['.9', 'Every two weeks, 10% off'], ['.85', 'Weekly, 15% off']])}<p class="out" aria-live="polite"></p>`,
+      init(t) {
+        const P = {mow: 40, edge: 15, hedge: 35, leaf: 30}, st = h.S().tool.demo;
+        if (!st) ['#d-svc-mow', '#d-svc-edge', '[id="d-size-1.5"]', '[id="d-often-.9"]'].forEach(q => h.$(q, t).checked = true);
+        h.picks('demo', t, () => {
+          const s = h.$$('input[name=svc]:checked', t).map(e => P[e.value]), size = +h.$('input[name=size]:checked', t)?.value || 0, o = +h.$('input[name=often]:checked', t)?.value || 0;
+          const sum = s.reduce((a, b) => a + b, 0) * size * o, total = s.length ? Math.max(45, sum) : 0;
+          h.$('.out', t).innerHTML = total && size && o ? `<strong>${h.money(total)} a visit</strong>Estimate only; final price confirmed after a visit.${sum < 45 ? ' The $45 minimum charge applies.' : ''}` : 'Choose at least one service, a size and how often.';
+        });
+      }
+    },
+    progress: h.calc('progress', 'Should you change something?', 'Enter your totals since you started this offer.', [['sent', 'Messages sent', 40, 1], ['yes', 'Interested replies', 0, 1]],
+      v => { const a = v.yes > 0 ? ['Keep going', `${v.yes} interested from ${v.sent} messages. Answer them the same day.`] : v.sent >= 300 ? ['Change the offer or niche', '300 messages with no interest means the offer is wrong for these businesses.'] : v.sent >= 100 ? ['Change the opening line or the problem', 'After 100 messages with no interest, test a new first line or a different problem.'] : ['Too early to judge', `Send ${100 - v.sent} more before you change the approach. At 10 a day, that is ${Math.ceil((100 - v.sent) / 10)} working days.`]; return `<strong>${a[0]}</strong>${a[1]}`; })
+  })
+};
+
+</script>
+<script>
+// Shared engine. APP (title, key, steps, groups, paths) is defined just before this script.
+{
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* ---------- Pictures: small objects placed on a coloured ground ---------- */
+const lines = (x, y, w, n, c) => Array.from({length: n}, (_, i) => `<rect x="${x}" y="${y + i * 13}" width="${i == n - 1 ? w * .6 : w}" height="6" rx="3" fill="${c}"/>`).join('');
+const OBJ = {
+  phone: `<rect x="-42" y="-80" width="84" height="160" rx="15" fill="#1c1230"/><rect x="-35" y="-71" width="70" height="142" rx="8" fill="#fff"/><rect x="-28" y="-63" width="26" height="42" rx="5" fill="#ff8a5c"/><rect x="2" y="-63" width="26" height="26" rx="5" fill="#ffd257"/><rect x="2" y="-32" width="26" height="46" rx="5" fill="#53c7b0"/><rect x="-28" y="-16" width="26" height="30" rx="5" fill="#a98bff"/><rect x="-28" y="20" width="56" height="42" rx="5" fill="#e8e2f5"/>`,
+  laptop: `<rect x="-86" y="-60" width="172" height="110" rx="10" fill="#1c1230"/><rect x="-78" y="-52" width="156" height="94" rx="4" fill="#fff"/><rect x="-78" y="-52" width="156" height="17" fill="#d9ccff"/><rect x="-68" y="-25" width="62" height="56" rx="4" fill="#ffd257"/>${lines(4, -22, 62, 3, '#c9c0da')}<rect x="4" y="18" width="42" height="14" rx="7" fill="#ff5c7c"/><path d="M-106 50h212l-12 15h-188z" fill="#cfc6e2"/>`,
+  pin: `<rect x="-45" y="-68" width="90" height="136" rx="13" fill="#fff"/><path d="M-37-60h74v80h-74z" fill="#8fd6ff"/><circle cx="17" cy="-40" r="10" fill="#ffd257"/><path d="M-37 20v-22l24-24 20 22 13-12 17 17v19z" fill="#2f8f6a"/>${lines(-37, 31, 74, 2, '#1c1230')}`,
+  map: `<path d="M-90-48l58-16 62 18 60-18v104l-60 18-62-18-58 16z" fill="#fff"/><path d="M-32-64l62 18v104l-62-18z" fill="#e6f3df"/><path d="M-90 8c50-22 70 22 180-10" stroke="#ffd257" stroke-width="11" fill="none"/><path d="M0 24c-32-36-34-50-34-64a34 34 0 0168 0c0 14-2 28-34 64z" fill="#e8364f"/><circle cy="-40" r="13" fill="#fff"/>`,
+  calc: `<rect x="-50" y="-72" width="100" height="144" rx="13" fill="#1c1230"/><rect x="-39" y="-60" width="78" height="32" rx="6" fill="#c9f2df"/><text x="32" y="-36" text-anchor="end" font="" font-size="23" font-weight="700" fill="#1c1230" font-family="Outfit,sans-serif">$145</text>${[0,1,2,3].flatMap(r => [0,1,2].map(c => `<rect x="${-39 + c * 28}" y="${-18 + r * 21}" width="22" height="15" rx="4" fill="${c == 2 ? '#ff8a5c' : '#fff'}"/>`)).join('')}`,
+  mail: `<rect x="-76" y="-48" width="152" height="98" rx="9" fill="#fff"/><path d="M-76 42l58-48h36l58 48v0a9 9 0 01-9 8h-134a9 9 0 01-9-8z" fill="#ece5f8"/><path d="M-73-44L0 14l73-58z" fill="#d9ccff"/><circle cx="68" cy="-46" r="16" fill="#e8364f"/><text x="68" y="-39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Outfit,sans-serif">1</text>`,
+  doc: `<path d="M-52-72h74l30 30v114h-104z" fill="#fff"/><path d="M22-72v30h30z" fill="#cfc6e2"/>${lines(-38, -34, 74, 5, '#c9c0da')}<path d="M-34 50c10-18 14-14 14-4s10-12 18-4 12 2 20-4" fill="none" stroke="#5a24c0" stroke-width="4" stroke-linecap="round"/>`,
+  coin: `<ellipse cy="38" rx="42" ry="14" fill="#c98a14"/><path d="M-42 20h84v18h-84z" fill="#c98a14"/><ellipse cy="20" rx="42" ry="14" fill="#ffd257"/><path d="M-42 0h84v14a42 14 0 01-84 0z" fill="#dfa224"/><ellipse rx="42" ry="14" fill="#ffd257"/><circle cx="8" cy="-46" r="31" fill="#ffd257"/><circle cx="8" cy="-46" r="24" fill="#f5bb38"/><text x="8" y="-35" text-anchor="middle" font-size="32" font-weight="700" fill="#7a5000" font-family="Outfit,sans-serif">$</text>`,
+  cal: `<rect x="-60" y="-56" width="120" height="118" rx="12" fill="#fff"/><path d="M-60-24v-20a12 12 0 0112-12h96a12 12 0 0112 12v20z" fill="#e8364f"/><path d="M-32-66v20M32-66v20" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/>${[0,1,2].flatMap(r => [0,1,2,3].map(c => `<rect x="${-46 + c * 25}" y="${-12 + r * 23}" width="17" height="15" rx="4" fill="${r * 4 + c < 6 ? '#53c7b0' : '#e8e2f5'}"/>`)).join('')}`,
+  shirt: `<path d="M-32-60l-46 26 17 36 17-9v69h88v-69l17 9 17-36-46-26c-14 18-50 18-64 0z" fill="#fff"/><path d="M12 62h32v-69l17 9 17-36-46-26c-4 6-10 10-16 12z" fill="#e4dcf3"/><circle cy="6" r="19" fill="#ff8a5c"/><path d="M-19 10q9-10 19 0t19 0a19 19 0 01-38 0z" fill="#2b7fd6"/>`,
+  shield: `<path d="M0-74l60 20c4 62-16 104-60 128-44-24-64-66-60-128z" fill="#fff"/><path d="M0-74l60 20c4 62-16 104-60 128z" fill="#d9ccff"/><path d="M-26 0l19 20 34-40" fill="none" stroke="#2f8f6a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
+  lens: `<path d="M26 26l42 42" stroke="#1c1230" stroke-width="19" stroke-linecap="round"/><circle r="46" cx="-8" cy="-8" fill="#1c1230"/><circle r="35" cx="-8" cy="-8" fill="#c8ecff"/><path d="M-34-8a26 26 0 0126-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+  chat: `<path d="M-78-54h110a14 14 0 0114 14v46a14 14 0 01-14 14h-78l-24 22v-22h-8a14 14 0 01-14-14v-46a14 14 0 0114-14z" fill="#fff"/>${lines(-66, -36, 88, 3, '#c9c0da')}<path d="M0 34h72a13 13 0 0113 13v18a13 13 0 01-13 13h2v14l-18-14h-56a13 13 0 01-13-13v-18a13 13 0 0113-13z" fill="#1c1230"/><path d="M8 57h52" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  shop: `<path d="M-80-14h160v84h-160z" fill="#fff"/><path d="M-66 6h70v40h-70z" fill="#8fd6ff"/><path d="M-66 46l34-40h20l-34 40z" fill="#c8ecff"/><path d="M20 6h42v64h-42z" fill="#1c1230"/><circle cx="54" cy="40" r="3" fill="#ffd257"/>${[0,1,2,3,4].map(i => `<path d="M${-88 + i * 35.2}-54h35.2v36a17.6 14 0 01-35.2 0z" fill="${i % 2 ? '#fff' : '#e8364f'}"/>`).join('')}<path d="M-88-68h176v15h-176z" fill="#1c1230"/>`,
+  box: `<path d="M-66-26L0-54l66 28v66L0 72l-66-32z" fill="#d99a5b"/><path d="M0 4l66-30v66L0 72z" fill="#b97a3e"/><path d="M-66-26L0-54l66 28L0 4z" fill="#eebd86"/><path d="M-36-39L30-11v22l12-5v-22l-66-29z" fill="#fff"/>`,
+  chart: `<rect x="-76" y="-62" width="152" height="124" rx="12" fill="#fff"/>${[26,40,34,62,84].map((h, i) => `<rect x="${-62 + i * 26}" y="${48 - h}" width="18" height="${h}" rx="4" fill="${i == 4 ? '#e8364f' : '#a98bff'}"/>`).join('')}`,
+  camera: `<path d="M0 34l-34 62M0 34l34 62M0 34v62" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/><rect x="-28" y="-72" width="56" height="106" rx="10" fill="#1c1230"/><rect x="-22" y="-63" width="44" height="86" rx="5" fill="#ffd9c7"/><circle cy="-30" r="13" fill="#7a4326"/><path d="M-22 23v-9c4-26 40-26 44 0v9z" fill="#53c7b0"/><circle cx="14" cy="-55" r="4" fill="#e8364f"/>`,
+  person: `<path d="M-50 78c0-62 20-78 50-78s50 16 50 78z" fill="#ffd257"/><path d="M0 0c30 0 50 16 50 78H18z" fill="#eeb52f"/><path d="M-12-14h24v20a12 9 0 01-24 0z" fill="#6f3d22"/><circle cy="-36" r="29" fill="#8a4f2e"/><path d="M-31-34c-6-44 68-46 62 0-8-16-44-20-62 0z" fill="#1c1230"/><circle cy="-73" r="14" fill="#1c1230"/><path d="M-9-24q9 9 18 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  light: `<path d="M0 40v56M0 96l-28 10M0 96l28 10" stroke="#1c1230" stroke-width="7" stroke-linecap="round"/><circle r="44" fill="none" stroke="#fff" stroke-width="15"/><circle r="44" fill="none" stroke="#ffe9a8" stroke-width="5"/>`,
+  crate: `<path d="M-60-20h120l-12 70h-96z" fill="#d99a5b"/><path d="M-60-20h120l-3 16H-57z" fill="#b97a3e"/><rect x="-38" y="-62" width="34" height="42" rx="4" fill="#e8364f"/><rect x="-30" y="-54" width="18" height="18" rx="9" fill="#fff"/><path d="M6-20v-30a14 14 0 0128 0v30z" fill="#2b7fd6"/>`,
+  rocket: `<path d="M-19 44l19 44 19-44z" fill="#ff8a5c"/><path d="M-26 20l-24 36h100l-24-36z" fill="#e8364f"/><path d="M0-84c42 40 34 90 24 130h-48c-10-40-18-90 24-130z" fill="#fff"/><path d="M0-84c42 40 34 90 24 130h-24z" fill="#ddd3ef"/><circle cy="-22" r="14" fill="#2b7fd6"/>`
+};
+const scene = s => {
+  const [bg, shape, ground] = APP.colours[s.colour];
+  return `<svg viewBox="0 0 440 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 0h440v300H0z" fill="${bg}"/><circle cx="250" cy="150" r="138" fill="${shape}"/><path d="M0 300C70 232 250 214 440 238V300z" fill="${ground}"/>${s.art.map(([n, x, y, k = 1, r = 0]) => `<ellipse cx="${x}" cy="${y + 84 * k}" rx="${66 * k}" ry="${9 * k}" fill="#0002"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${OBJ[n]}</g>`).join('')}</svg>`;
+};
+
+/* ---------- Saved choices (this browser only) ---------- */
+let S = {path: 'all', done: {}, tick: {}, blank: {}, tool: {}, rate: 1, voice: ''};
+const save = () => { try { localStorage.setItem(APP.key, JSON.stringify(S)); } catch {} };
+const load = d => {
+  let saved = d;
+  if (!saved) try { saved = JSON.parse(localStorage.getItem(APP.key)); } catch {}
+  if (saved) S = {...S, ...saved};
+};
+const visible = () => APP.steps.filter(s => S.path == 'all' || !s.paths || s.paths.includes(S.path));
+let toastTimer;
+const toast = t => { $('#toast').textContent = t; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hidden = true, 3500); };
+
+/* ---------- Prompts with blanks: [label], [label=default], [*long answer] ---------- */
+const parse = t => [...t.matchAll(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g)].map(m => ({long: !!m[1], label: m[2], def: m[3] || ''}));
+const val = f => (S.blank[f.label] ?? f.def).trim();
+const plain = t => t.replace(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g, (_, l, label, def = '') => val({label, def}) || `[${label}]`);
+const PROMPTS = {};
+APP.steps.forEach(s => s.blocks.forEach((b, i) => { if (b.prompt) PROMPTS[b.id = `${s.id}-p${i}`] = b; }));
+const promptText = p => p.prompt.split(/(?<=[.?!:])\s+(?=[A-Z\[\d])/).map(q => `<span class="s">${esc(q).replace(/\[(\*?)([^\]=]+)(?:=([^\]]*))?\]/g, (_, l, label, def = '') => {
+  const raw = label.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)), v = val({label: raw, def});
+  return v ? `<b>${esc(v)}</b>` : `<b class="empty">${label}</b>`;
+})}</span>`).join(' ');
+const status = p => {
+  const left = new Set(parse(p.prompt).filter(f => !val(f)).map(f => f.label)).size, words = plain(p.prompt).split(/\s+/).length;
+  return (left ? `${left} blank${left > 1 ? 's' : ''} to fill` : 'Ready to use') + (p.max ? `, ${words} of ${p.max} words` : '');
+};
+const promptCard = p => {
+  const seen = new Set(), fs = parse(p.prompt).filter(f => !seen.has(f.label) && seen.add(f.label));
+  return `<article class="prompt" data-p="${p.id}"><header><h3 data-say>${p.title}</h3><span class="st">${status(p)}</span></header>
+  ${p.own ? `<p style="padding:12px 18px 0"><span class="tag">Added</span>${APP.ownNote}</p>` : ''}
+  ${fs.length ? `<div class="fields">${fs.map((f, i) => `<label class="field${f.long ? ' wide' : ''}">${esc(f.label[0].toUpperCase() + f.label.slice(1))}${f.long ? `<textarea id="${p.id}-${i}" data-b="${esc(f.label)}">${esc(S.blank[f.label] ?? f.def)}</textarea>` : `<input id="${p.id}-${i}" data-b="${esc(f.label)}" value="${esc(S.blank[f.label] ?? f.def)}" autocomplete="off">`}</label>`).join('')}</div>` : ''}
+  <p class="text">${promptText(p)}</p>
+  <div class="row"><button class="main" data-act="read">Read aloud</button><button data-act="copy">Copy ${p.kind || 'prompt'}</button>${fs.length ? '<button data-act="clear">Clear blanks</button>' : ''}</div></article>`;
+};
+
+/* ---------- Blocks ---------- */
+const added = t => t.startsWith('+ ') ? `<span class="tag">Added</span>${t.slice(2)}` : t;
+const block = (b, s, i) => {
+  const head = b.h ? `<h2 data-say>${b.h}</h2>` : '';
+  if (b.prompt) return promptCard(b);
+  if (b.p) return `<section>${head}<p data-say>${added(b.p)}</p></section>`;
+  if (b.do) return `<section>${head || '<h2 data-say>Do this</h2>'}<ul class="do">${b.do.map((t, j) => `<li><label><input type="checkbox" id="${s.id}-${i}-${j}" ${S.tick[`${s.id}-${i}-${j}`] ? 'checked' : ''}><span data-say>${added(t)}</span></label></li>`).join('')}</ul></section>`;
+  if (b.notes) return `<section>${head || '<h2 data-say>Good to know</h2>'}<ul class="notes">${b.notes.map(t => `<li data-say>${added(t)}</li>`).join('')}</ul></section>`;
+  if (b.table) return `<section>${head}<div class="scroll"><table class="stack"><thead><tr>${b.table[0].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr data-say data-text="${esc(r.map((c, j) => j ? `${b.table[0][j]}: ${c}` : c).join('. '))}">${r.map((c, j) => `<td data-l="${b.table[0][j]}"><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  if (b.tool) return `<section class="tool" data-tool="${b.tool}">${TOOLS[b.tool].html}</section>`;
+  return '';
+};
+
+/* ---------- Reading aloud ---------- */
+const R = {list: [], i: 0, run: 0, on: false, utter: null};
+const synth = window.speechSynthesis;
+const speakable = t => t.replace(/(\d)\s?-\s?(\$?\d)/g, '$1 to $2').replace(/\+(\d+)%/g, 'up $1 percent').replace(/ x (?=\d)/g, ' by ').replace(/#ad\b/g, 'hashtag ad').replace(/\s+/g, ' ').trim();
+const sayText = el => {
+  if (el.dataset.text) return speakable(el.dataset.text);
+  const c = el.cloneNode(true);
+  $$('.empty', c).forEach(b => b.textContent = `blank: ${b.textContent}`);
+  $$('.tag', c).forEach(b => b.textContent = 'Added. ');
+  return speakable(c.textContent);
+};
+const pieces = el => { // long passages are cut into sentences, since some browsers stop after 15 seconds
+  const t = sayText(el), out = [];
+  for (const q of t.split(/(?<=[.?!])\s+/)) { if (out.length && (out.at(-1) + q).length < 170) out[out.length - 1] += ' ' + q; else out.push(q); }
+  return out.filter(Boolean).map(text => ({text, el}));
+};
+const voices = () => {
+  const vs = synth ? synth.getVoices() : [], en = vs.filter(v => /^en/i.test(v.lang)), list = en.length ? en : vs;
+  $('#voice').innerHTML = `<option value="">Default voice</option>` + list.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name.replace(/^(Microsoft|Google) /, ''))}</option>`).join('');
+  $('#voice').value = S.voice; if ($('#voice').selectedIndex < 0) $('#voice').value = '';
+};
+const mark = el => { $$('.now').forEach(n => n.classList.remove('now')); if (el) { el.classList.add('now'); const r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 110) el.scrollIntoView({block: 'center', behavior: 'smooth'}); } };
+const showPlayer = () => { $('#player').hidden = false; $('#pause').textContent = R.on ? 'Pause' : 'Resume'; $('#saying').textContent = R.list[R.i]?.text || ''; };
+const stop = () => { R.run++; R.on = false; synth?.cancel(); mark(); $('#player').hidden = true; };
+const pause = () => { R.run++; R.on = false; synth.cancel(); showPlayer(); };
+const play = () => {
+  const run = ++R.run, item = R.list[R.i];
+  synth.cancel();
+  if (!item) return stop();
+  R.on = true; mark(item.el); showPlayer();
+  const u = R.utter = new SpeechSynthesisUtterance(item.text);
+  const v = synth.getVoices().find(v => v.voiceURI == S.voice);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+  u.rate = +S.rate;
+  let started = false;
+  u.onstart = () => started = true;
+  u.onend = () => { if (run == R.run) { R.i++; play(); } };
+  u.onerror = e => { if (run == R.run) { pause(); toast('Reading stopped. Press Resume, or try another voice.'); } };
+  setTimeout(() => { if (run == R.run) synth.speak(u); }, 40);
+  setTimeout(() => { if (run == R.run && !started && !synth.speaking) { stop(); toast('No voice is available here. Open this page in Chrome, Edge or Safari to hear it.'); } }, 5000);
+};
+const read = els => {
+  if (!synth || !window.SpeechSynthesisUtterance) return toast('This browser cannot read aloud. Open this page in Chrome, Edge or Safari to hear it.');
+  R.list = els.flatMap(pieces); R.i = 0; play();
+};
+
+/* ---------- Views ---------- */
+let cur;
+const nav = () => {
+  const vs = visible();
+  $('nav').innerHTML = APP.groups.map(g => {
+    const ss = vs.filter(s => s.group == g);
+    return ss.length ? `<h2>${g}</h2>` + ss.map(s => `<a href="#${s.id}" class="${S.done[s.id] ? 'done' : ''}" ${cur == s.id ? 'aria-current="page"' : ''}><i></i><span>${s.title}${S.done[s.id] ? '<span style="position:absolute;clip-path:inset(50%)"> (done)</span>' : ''}</span></a>`).join('') : '';
+  }).join('') + `<h2>Library</h2><a href="#all-prompts" ${cur == 'all-prompts' ? 'aria-current="page"' : ''}><span>All ${Object.keys(PROMPTS).length} prompts</span></a>`;
+  $('#count').textContent = `${vs.filter(s => S.done[s.id]).length} of ${vs.length} steps done`;
+};
+const show = () => {
+  stop();
+  document.documentElement.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
+  const id = location.hash.slice(1), vs = visible();
+  if (id == 'all-prompts') {
+    cur = id;
+    $('main').innerHTML = `<div class="body"><h1>All prompts</h1><p>Fill the blanks once and they carry over to every prompt that uses the same detail.</p><label class="field">Search prompts<input id="find" type="search" autocomplete="off"></label>${Object.values(PROMPTS).map(promptCard).join('')}<p id="none" hidden>No prompt matches that search.</p></div>`;
+    $('#find').oninput = e => { const q = e.target.value.toLowerCase(); let n = 0; $$('.prompt').forEach(c => { const hit = c.textContent.toLowerCase().includes(q); c.hidden = !hit; n += hit; }); $('#none').hidden = n > 0; };
+  } else {
+    const s = APP.steps.find(s => s.id == id) || vs.find(s => !S.done[s.id]) || vs[0], i = vs.indexOf(s);
+    cur = s.id;
+    const [bg, , , ink] = APP.colours[s.colour];
+    $('main').innerHTML = `<div class="scene" style="background:${bg};color:${ink}"><div><h1 data-say>${s.title}</h1><p data-say>${s.intro}</p><button id="readstep">Read this step aloud</button></div>${scene(s)}</div>
+    <div class="body">${s.blocks.map((b, j) => block(b, s, j)).join('')}
+    <div class="row end">${i > 0 ? `<button data-go="${vs[i - 1].id}">Back</button>` : '<span></span>'}<button class="main" id="next">${i < vs.length - 1 ? `Done, next: ${vs[i + 1].title}` : S.done[s.id] ? 'Finished' : 'Finish'}</button></div>
+    <p class="src">${APP.source}</p></div>`;
+    $('#readstep').onclick = () => read($$('main [data-say], main .text .s'));
+    $('#next').onclick = () => { S.done[s.id] = 1; save(); if (i < vs.length - 1) go(vs[i + 1].id); else { nav(); $('#next').textContent = 'Finished'; toast('All steps done. Your ticks and answers are saved in this browser.'); } };
+    $$('[data-tool]').forEach(t => TOOLS[t.dataset.tool].init?.(t));
+  }
+  nav(); scrollTo({top: 0, behavior: 'instant'});
+};
+const go = id => { if (location.hash == '#' + id) show(); else location.hash = id; };
+const setPath = p => { S.path = p; save(); nav(); };
+
+/* ---------- Small calculators: number fields in, one answer out ---------- */
+const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const calc = (id, title, intro, fields, out) => ({
+  html: `<h2>${title}</h2><p>${intro}</p><div class="fields">${fields.map(([k, l, d, step = 'any']) => `<label class="field">${l}<input type="number" inputmode="decimal" min="0" step="${step}" id="${id}-${k}" data-k="${k}" data-d="${d}"></label>`).join('')}</div><p class="out" aria-live="polite"></p>`,
+  init(t) {
+    const st = S.tool[id] ||= {}, up = () => { const v = {}; $$('input', t).forEach(e => v[e.dataset.k] = Math.max(0, +e.value || 0)); $('.out', t).innerHTML = out(v); };
+    $$('input', t).forEach(e => { e.value = st[e.dataset.k] ?? e.dataset.d; e.oninput = () => { st[e.dataset.k] = e.value; save(); up(); }; });
+    up();
+  }
+});
+const pick = (id, name, legend, opts, type = 'radio') => `<fieldset class="pick"><legend>${legend}</legend><div>${opts.map(([v, l]) => `<label><input type="${type}" name="${name}" id="${id}-${name}-${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`;
+const picks = (id, t, up) => { // remembers radio and checkbox answers
+  const st = S.tool[id] ||= {};
+  $$('input[type=radio],input[type=checkbox]', t).forEach(e => { if (st[e.id] !== undefined) e.checked = st[e.id]; e.onchange = () => { $$('input[type=radio],input[type=checkbox]', t).forEach(x => st[x.id] = x.checked); save(); up(); }; });
+  up();
+};
+const TOOLS = APP.tools({calc, pick, picks, money, $, $$, S: () => S, save, setPath, go, toast, visible, steps: APP.steps});
+
+/* ---------- Events ---------- */
+document.addEventListener('input', e => {
+  const b = e.target.dataset.b; if (b === undefined) return;
+  S.blank[b] = e.target.value; save();
+  if (R.list.length && !$('#player').hidden) stop();
+  $$('[data-b]').forEach(x => { if (x != e.target && x.dataset.b == b) x.value = e.target.value; });
+  $$('.prompt').forEach(c => { const p = PROMPTS[c.dataset.p]; $('.text', c).innerHTML = promptText(p); $('.st', c).textContent = status(p); });
+});
+document.addEventListener('change', e => { if (e.target.closest('.do')) { S.tick[e.target.id] = e.target.checked; save(); } });
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  if (e.target.closest('nav a')) { document.documentElement.classList.remove('open'); }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const c = a.closest('.prompt'), p = PROMPTS[c.dataset.p];
+  if (a.dataset.act == 'read') read($$('.text .s', c));
+  if (a.dataset.act == 'clear') { parse(p.prompt).forEach(f => delete S.blank[f.label]); save(); stop(); $$('.prompt').forEach(k => k.outerHTML = promptCard(PROMPTS[k.dataset.p])); }
+  if (a.dataset.act == 'copy') {
+    const left = status(p);
+    try { await navigator.clipboard.writeText(plain(p.prompt)); toast('Copied. ' + left + '.'); }
+    catch { const r = document.createRange(); r.selectNodeContents($('.text', c)); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Copying is blocked here. The text is selected, so press Copy on your device.'); }
+  }
+});
+$('#menu').onclick = () => { const o = document.documentElement.classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
+$('#pause').onclick = () => R.on ? pause() : play();
+$('#prev').onclick = () => { R.i = Math.max(0, R.i - 1); play(); };
+$('#skip').onclick = () => { R.i++; play(); };
+$('#stop').onclick = stop;
+$('#rate').onchange = e => { S.rate = e.target.value; save(); if (R.on) play(); };
+$('#voice').onchange = e => { S.voice = e.target.value; save(); if (R.on) play(); };
+addEventListener('hashchange', show);
+addEventListener('pagehide', () => synth?.cancel());
+const start = d => { load(d); $('#rate').value = S.rate; voices(); synth?.addEventListener?.('voiceschanged', voices); show(); };
+window.claude?.hot?.snapshot?.(() => S);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script></body></html>
